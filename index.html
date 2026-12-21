@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AntiGrav Moto — Mini App Prototype</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0;
+      background: #0b0f19;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .pill {
+      background: rgba(17, 24, 39, 0.82);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .controls-top {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    button.btn {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn.rec { background: #dc2626; border-color: #ef4444; }
+    button.btn.vip { background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .touch-pads {
+      position: fixed;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 10;
+    }
+    .pad-group { display: flex; gap: 10px; }
+    .pad {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: rgba(31, 41, 55, 0.85);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+    .pad.active { background: #3b82f6; transform: scale(0.96); }
+    .pad.gas.active { background: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill" id="stats">Флипы: 0 | Дистанция: 0м</div>
+    <div class="pill" id="status">Готов к заезду</div>
+  </div>
+
+  <div class="controls-top">
+    <button class="btn" id="restartBtn">↻ Рестарт</button>
+    <button class="btn" id="recBtn">● Запись клипа</button>
+    <button class="btn vip" id="vipBtn">★ VIP 149₽</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="touch-pads">
+    <div class="pad-group">
+      <div class="pad" id="tiltLeft">⟲</div>
+      <div class="pad" id="tiltRight">⟳</div>
+    </div>
+    <div class="pad-group">
+      <div class="pad" id="brakeBtn">REV</div>
+      <div class="pad gas" id="gasBtn">GAS</div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const { Engine, Render, Runner, Bodies, Composite, Constraint, Body, Events } = Matter;
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    let isVip = false;
+    let flips = 0;
+    let lastAngle = 0;
+    let accumulatedAngle = 0;
+    let startX = 180;
+
+    // Запись видео для TikTok
+    let recorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+
+    const recBtn = document.getElementById('recBtn');
+    recBtn.addEventListener('click', () => {
+      if (!isRecording) {
+        const stream = canvas.captureStream(30);
+        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : 'video/webm';
+        recorder = new MediaRecorder(stream, { mimeType });
+        recordedChunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'antigrav-tiktok-clip.webm';
+          a.click();
+          document.getElementById('status').innerText = 'Клип сохранён!';
+        };
+        recorder.start();
+        isRecording = true;
+        recBtn.classList.add('rec');
+        recBtn.innerText = '■ Стоп и скачать';
+        document.getElementById('status').innerText = 'Идёт запись клипа...';
+      } else {
+        recorder.stop();
+        isRecording = false;
+        recBtn.classList.remove('rec');
+        recBtn.innerText = '● Запись клипа';
+      }
+    });
+
+    document.getElementById('vipBtn').addEventListener('click', () => {
+      isVip = !isVip;
+      document.getElementById('status').innerText = isVip
+        ? 'VIP активен: неон и буст тяги!'
+        : 'Базовый режим';
+    });
+
+    const engine = Engine.create();
+    engine.gravity.y = 1.0;
+
+    let bikeChassis, rearWheel, frontWheel, rearAxle, frontAxle, trackSegments = [];
+
+    function buildTrack() {
+      trackSegments = [];
+      const points = [];
+      let x = 0;
+      let y = height * 0.65;
+      for (let i = 0; i < 45; i++) {
+        points.push({ x, y });
+        x += 130;
+        const wave = Math.sin(i * 0.65) * 65;
+        const ramp = (i % 7 === 4) ? -85 : 0;
+        y = Math.min(height - 90, Math.max(200, height * 0.65 + wave + ramp));
+      }
+
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const cx = (p1.x + p2.x) / 2;
+        const cy = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) + 8;
+        const angle = Math.atan2(dy, dx);
+
+        const seg = Bodies.rectangle(cx, cy, len, 18, {
+          isStatic: true,
+          angle,
+          friction: 0.9,
+          restitution: 0.15
+        });
+        trackSegments.push(seg);
+        Composite.add(engine.world, seg);
+      }
+    }
+
+    function spawnBike() {
+      Composite.clear(engine.world, false);
+      buildTrack();
+
+      flips = 0;
+      lastAngle = 0;
+      accumulatedAngle = 0;
+
+      const x = startX;
+      const y = height * 0.45;
+
+      bikeChassis = Bodies.rectangle(x, y, 76, 18, {
+        density: 0.004,
+        friction: 0.5
+      });
+
+      rearWheel = Bodies.circle(x - 34, y + 24, 20, {
+        density: 0.005,
+        friction: 1.4,
+        restitution: 0.2
+      });
+
+      frontWheel = Bodies.circle(x + 34, y + 24, 20, {
+        density: 0.005,
+        friction: 1.4,
+        restitution: 0.2
+      });
+
+      rearAxle = Constraint.create({
+        bodyA: bikeChassis,
+        pointA: { x: -30, y: 8 },
+        bodyB: rearWheel,
+        stiffness: 0.35,
+        damping: 0.2,
+        length: 22
+      });
+
+      frontAxle = Constraint.create({
+        bodyA: bikeChassis,
+        pointA: { x: 30, y: 8 },
+        bodyB: frontWheel,
+        stiffness: 0.35,
+        damping: 0.2,
+        length: 22
+      });
+
+      Composite.add(engine.world, [bikeChassis, rearWheel, frontWheel, rearAxle, frontAxle]);
+    }
+
+    spawnBike();
+    document.getElementById('restartBtn').addEventListener('click', spawnBike);
+
+    // Управление (клавиатура + сенсорные кнопки)
+    const input = { gas: false, brake: false, left: false, right: false };
+
+    function bindPad(id, key) {
+      const el = document.getElementById(id);
+      const on = (e) => { e.preventDefault(); input[key] = true; el.classList.add('active'); };
+      const off = (e) => { e.preventDefault(); input[key] = false; el.classList.remove('active'); };
+      el.addEventListener('pointerdown', on);
+      el.addEventListener('pointerup', off);
+      el.addEventListener('pointerleave', off);
+      el.addEventListener('pointercancel', off);
+    }
+
+    bindPad('gasBtn', 'gas');
+    bindPad('brakeBtn', 'brake');
+    bindPad('tiltLeft', 'left');
+    bindPad('tiltRight', 'right');
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = true;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = true;
+      if (e.code === 'KeyQ') input.left = true;
+      if (e.code === 'KeyE') input.right = true;
+      if (e.code === 'KeyR') spawnBike();
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = false;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = false;
+      if (e.code === 'KeyQ') input.left = false;
+      if (e.code === 'KeyE') input.right = false;
+    });
+
+    Events.on(engine, 'beforeUpdate', () => {
+      const power = isVip ? 0.055 : 0.04;
+      const tiltTorque = isVip ? 0.045 : 0.032;
+
+      if (input.gas) {
+        Body.setAngularVelocity(rearWheel, rearWheel.angularVelocity + power);
+      }
+      if (input.brake) {
+        Body.setAngularVelocity(rearWheel, rearWheel.angularVelocity - power * 0.8);
+      }
+      if (input.left) {
+        Body.setAngularVelocity(bikeChassis, bikeChassis.angularVelocity - tiltTorque);
+      }
+      if (input.right) {
+        Body.setAngularVelocity(bikeChassis, bikeChassis.angularVelocity + tiltTorque);
+      }
+
+      // Подсчёт сальто по углу корпуса
+      const angle = bikeChassis.angle;
+      let delta = angle - lastAngle;
+      if (delta > Math.PI) delta -= Math.PI * 2;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      accumulatedAngle += delta;
+      lastAngle = angle;
+
+      if (Math.abs(accumulatedAngle) >= Math.PI * 1.85) {
+        flips += 1;
+        accumulatedAngle = 0;
+      }
+
+      const distMeters = Math.max(0, Math.floor((bikeChassis.position.x - startX) / 35));
+      document.getElementById('stats').innerText = `Флипы: ${flips} | Дистанция: ${distMeters}м`;
+    });
+
+    function draw() {
+      Engine.update(engine, 1000 / 60);
+
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+
+      ctx.fillStyle = '#0b0f19';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.save();
+      const camX = bikeChassis.position.x - width * 0.32;
+      const camY = bikeChassis.position.y - height * 0.52;
+      ctx.translate(-camX, -camY);
+
+      // Трасса
+      ctx.strokeStyle = isVip ? '#38bdf8' : '#64748b';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      for (const seg of trackSegments) {
+        const { x, y } = seg.position;
+        const w = seg.bounds.max.x - seg.bounds.min.x;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(seg.angle);
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, 0);
+        ctx.lineTo(w / 2, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Колёса
+      for (const wheel of [rearWheel, frontWheel]) {
+        ctx.save();
+        ctx.translate(wheel.position.x, wheel.position.y);
+        ctx.rotate(wheel.angle);
+        ctx.strokeStyle = isVip ? '#f472b6' : '#e2e8f0';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-18, 0);
+        ctx.lineTo(18, 0);
+        ctx.moveTo(0, -18);
+        ctx.lineTo(0, 18);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Рама спортбайка + «райдер»
+      ctx.save();
+      ctx.translate(bikeChassis.position.x, bikeChassis.position.y);
+      ctx.rotate(bikeChassis.angle);
+      ctx.fillStyle = isVip ? '#f59e0b' : '#ef4444';
+      ctx.beginPath();
+      ctx.roundRect(-38, -9, 76, 18, 6);
+      ctx.fill();
+
+      // Шлем райдера
+      ctx.fillStyle = isVip ? '#a855f7' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(-4, -22, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+
+      // Водяной знак (в VIP можно скрыть)
+      if (!isVip) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText('ANTIGRAV MOTO • @bot', 14, height - 100);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+</body>
+</html>
