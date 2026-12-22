@@ -16,7 +16,6 @@
     }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* Splash */
     .splash {
       position: fixed; inset: 0; z-index: 60;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -36,7 +35,6 @@
       background: linear-gradient(135deg, #22d3ee, #fbbf24);
     }
 
-    /* HUD */
     .hud {
       position: fixed; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -48,8 +46,8 @@
     }
     .hud-score { color: #38bdf8; font-size: 13px; }
     .hud-coins { color: #fbbf24; font-size: 12px; }
-    .fuel-wrap { margin-top: 4px; width: 104px; height: 7px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
-    .fuel-bar { height: 100%; width: 100%; background: #22c55e; transition: width 0.1s; }
+    .fuel-wrap { margin-top: 4px; width: 104px; height: 8px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
+    .fuel-bar { height: 100%; width: 100%; background: #22c55e; transition: width 0.12s linear; }
 
     .progress-wrap {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
@@ -60,7 +58,7 @@
 
     .top-actions {
       position: fixed; top: 68px; right: 10px;
-      display: flex; gap: 6px; z-index: 25; flex-wrap: wrap; max-width: 220px; justify-content: flex-end;
+      display: flex; gap: 6px; z-index: 25; flex-wrap: wrap; max-width: 230px; justify-content: flex-end;
     }
     .btn {
       background: rgba(30, 41, 59, 0.95); color: #fff; border: 1px solid rgba(255,255,255,0.22);
@@ -78,7 +76,6 @@
     }
     .trick-banner.show { opacity: 1; transform: translateX(-50%) scale(1.07); }
 
-    /* Эргономичные кнопки управления */
     .touch-pads {
       position: fixed; bottom: 18px; left: 12px; right: 12px;
       display: flex; justify-content: space-between; align-items: flex-end; z-index: 20; pointer-events: none;
@@ -95,22 +92,33 @@
     }
     .pad span { font-size: 10px; opacity: 0.85; margin-top: 2px; letter-spacing: 0.4px; }
     .pad.active { transform: translateY(2px) scale(0.96); border-color: #38bdf8; }
-    .pad.gas { border-color: rgba(34,197,94,0.6); }
+    .pad.gas { border-color: rgba(34,197,94,0.65); }
     .pad.gas.active { background: linear-gradient(180deg, #10b981, #047857); }
-    .pad.brake { border-color: rgba(239,68,68,0.6); }
+    .pad.brake { border-color: rgba(239,68,68,0.65); }
     .pad.brake.active { background: linear-gradient(180deg, #ef4444, #b91c1c); }
 
-    /* Оверлеи и магазин */
     .overlay {
-      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.86);
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.84);
       display: flex; align-items: center; justify-content: center; z-index: 45; padding: 12px;
     }
     .overlay.hidden { display: none !important; }
     .card {
-      width: 100%; max-width: 410px; max-height: 90vh; overflow-y: auto;
+      position: relative;
+      width: 100%; max-width: 410px; max-height: 92vh; overflow-y: auto;
       background: #0f172a; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 22px; padding: 18px; text-align: center;
+      border-radius: 22px; padding: 20px 18px 18px; text-align: center;
     }
+    .close-x {
+      position: absolute; top: 12px; right: 12px;
+      width: 32px; height: 32px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #1e293b; color: #e2e8f0;
+      font-size: 18px; font-weight: 800; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 5;
+    }
+    .close-x:active { transform: scale(0.92); background: #334155; }
+
     .logo {
       font-size: 30px; font-weight: 950; margin: 0 0 2px;
       background: linear-gradient(135deg, #22d3ee, #fbbf24, #ec4899);
@@ -140,7 +148,16 @@
     .lvl-btn.done { border-color: #22c55e; color: #86efac; }
     .lvl-btn.locked { opacity: 0.45; }
 
-    .shop-section { text-align: left; margin-bottom: 12px; }
+    /* Превью в магазине */
+    .preview-box {
+      width: 100%; height: 146px; border-radius: 16px;
+      background: radial-gradient(circle at 50% 65%, #1e293b 0%, #091020 85%);
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 12px; overflow: hidden;
+    }
+    #shopPreview { width: 100%; height: 100%; display: block; }
+
+    .shop-section { text-align: left; margin-bottom: 11px; }
     .shop-title { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
     .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .shop-item {
@@ -167,7 +184,7 @@
 
   <div class="splash" id="splashScreen">
     <div class="splash-title">ТрюКАЧ</div>
-    <div class="splash-sub">Антиграв Вело-Триал • 30 длинных трасс • Магазин</div>
+    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • Тюнинг</div>
     <button class="splash-btn" id="splashEnterBtn" type="button">Войти в игру</button>
   </div>
 
@@ -180,7 +197,7 @@
     <div class="hud-box" style="text-align:right;">
       <div id="speedHud">0 км/ч</div>
       <div id="flipsHud" style="color:#fbbf24;">Флипы: 0</div>
-      <div id="trackHud" style="color:#22d3ee;font-size:10px;">Парк • Ур. 1/10</div>
+      <div id="trackHud" style="color:#22d3ee;font-size:10px;">Неон Сити • Ур. 1/10</div>
     </div>
   </div>
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -189,7 +206,7 @@
     <button class="btn" id="settingsOpenBtn" type="button">⚙</button>
     <button class="btn" id="menuBtn" type="button">☰</button>
     <button class="btn" id="restartBtn" type="button">↻</button>
-    <button class="btn slow" id="slowBtn" type="button">0.35x</button>
+    <button class="btn slow" id="slowBtn" type="button">0.5x</button>
     <button class="btn" id="recBtn" type="button">● Клип</button>
     <button class="btn vip" id="vipOpenBtn" type="button">★ VIP</button>
   </div>
@@ -211,12 +228,13 @@
   <!-- Меню -->
   <div class="overlay hidden" id="menuOverlay">
     <div class="card">
+      <button class="close-x" data-close="menu" type="button">×</button>
       <div class="logo">ТрюКАЧ</div>
       <div class="subtitle" id="menuBest">🪙 0 • Рекорд: 0 • Пройдено: 0/30</div>
       <div class="row-3">
-        <button class="map-tab active" data-map="0" type="button">Парк</button>
-        <button class="map-tab" data-map="1" type="button">Трамплины</button>
-        <button class="map-tab" data-map="2" type="button">Хардкор 🔒</button>
+        <button class="map-tab active" data-map="0" type="button">Неон Сити</button>
+        <button class="map-tab" data-map="1" type="button">Закатный Парк</button>
+        <button class="map-tab" data-map="2" type="button">Кибер-Ад 🔒</button>
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
       <div class="menu-grid">
@@ -230,11 +248,16 @@
     </div>
   </div>
 
-  <!-- Магазин велосипеда и райдера -->
+  <!-- Магазин -->
   <div class="overlay hidden" id="shopOverlay">
     <div class="card">
+      <button class="close-x" data-close="shop" type="button">×</button>
       <h3 style="margin:0 0 2px;">Магазин тюнинга</h3>
       <div class="subtitle" id="shopBalance">Баланс: 🪙 0</div>
+
+      <div class="preview-box">
+        <canvas id="shopPreview" width="360" height="146"></canvas>
+      </div>
 
       <div class="shop-section">
         <div class="shop-title">Размер колёс</div>
@@ -263,10 +286,11 @@
   <!-- Аудио -->
   <div class="overlay hidden" id="settingsOverlay">
     <div class="card">
+      <button class="close-x" data-close="settings" type="button">×</button>
       <h3 style="margin:0 0 4px;">Настройки аудио</h3>
-      <div class="subtitle">Вирусная мелодия без раздражающего треска педали</div>
+      <div class="subtitle">Управление звуком в игре</div>
       <div class="setting-row">
-        <span>🎵 Вирусная музыка</span>
+        <span>🎵 Музыка</span>
         <button class="btn" id="musicToggleBtn" type="button">ВКЛ</button>
       </div>
       <div class="setting-row">
@@ -280,12 +304,13 @@
   <!-- VIP -->
   <div class="overlay hidden" id="vipOverlay">
     <div class="card">
+      <button class="close-x" data-close="vip" type="button">×</button>
       <div class="logo" style="font-size:26px;">ТрюКАЧ VIP</div>
       <div class="subtitle">149 ₽ / мес</div>
       <ul class="vip-list">
         <li><b>x2 очки и монеты</b> за каждый заезд</li>
-        <li><b>Карта «Хардкор»</b> (уровни 21–30)</li>
-        <li><b>Слоу-мо 0.35x</b> и турбо-разгон</li>
+        <li><b>Карта «Кибер-Ад»</b> (уровни 21–30)</li>
+        <li><b>Слоу-мо 0.5x</b> и турбо-разгон</li>
         <li><b>Без водяного знака</b> на клипах</li>
       </ul>
       <div class="menu-grid">
@@ -298,6 +323,7 @@
   <!-- Финиш / Падение -->
   <div class="overlay hidden" id="endOverlay">
     <div class="card">
+      <button class="close-x" data-close="end" type="button">×</button>
       <h2 id="endTitle" style="margin:0 0 6px;">Уровень пройден!</h2>
       <div class="subtitle" id="endStats">Очки: 0 | Флипы: 0</div>
       <div class="menu-grid">
@@ -315,7 +341,7 @@
     function safeGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-    // Аудио: вирусная мелодия без кликов на педаль
+    // Аудио
     let audioCtx = null, sfxEnabled = true, musicEnabled = true, musicTimer = null, musicStep = 0;
     function unlockAudio() {
       try {
@@ -343,13 +369,11 @@
       if (musicTimer) return;
       musicTimer = setInterval(() => {
         if (!musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime;
-        const i = musicStep % 8;
+        const now = audioCtx.currentTime, i = musicStep % 8;
         const mo = audioCtx.createOscillator(), mg = audioCtx.createGain();
         mo.type = 'triangle'; mo.frequency.setValueAtTime(melody[i], now);
         mg.gain.setValueAtTime(0.032, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
         mo.connect(mg); mg.connect(audioCtx.destination); mo.start(now); mo.stop(now + 0.16);
-
         const bo = audioCtx.createOscillator(), bg = audioCtx.createGain();
         bo.type = 'sine'; bo.frequency.setValueAtTime(bass[i], now);
         bg.gain.setValueAtTime(0.04, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
@@ -361,28 +385,29 @@
     const { Engine, Bodies, Composite, Constraint, Body, Events } = Matter;
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
+    const pCanvas = document.getElementById('shopPreview');
+    const pCtx = pCanvas.getContext('2d');
     let width = canvas.width = window.innerWidth || 390;
     let height = canvas.height = window.innerHeight || 700;
 
-    // Магазин и прогресс
     const WHEEL_OPTS = [
       { id: '26', name: '26" Trail', radius: 17, price: 0 },
       { id: '27', name: '27.5" Pro', radius: 20, price: 180 },
-      { id: '29', name: '29" Monster', radius: 23, price: 350 }
+      { id: '29', name: '29" Monster', radius: 24, price: 350 }
     ];
     const FRAME_OPTS = [
-      { id: 'classic', name: 'Классика', style: 'classic', price: 0 },
-      { id: 'aero',    name: 'Аэро-Трубы', style: 'aero', price: 220 },
-      { id: 'cyber',   name: 'Неон-Рама', style: 'cyber', price: 420 }
+      { id: 'classic', name: 'Классика', price: 0 },
+      { id: 'aero',    name: 'Аэро-Трубы', price: 220 },
+      { id: 'cyber',   name: 'Неон-Рама', price: 420 }
     ];
     const OUTFIT_OPTS = [
-      { id: 'hoodie', name: 'Худи', style: 'hoodie', price: 0 },
-      { id: 'jersey', name: 'Джерси', style: 'jersey', price: 160 },
-      { id: 'jacket', name: 'Куртка', style: 'jacket', price: 320 }
+      { id: 'hoodie', name: 'Худи', price: 0 },
+      { id: 'jersey', name: 'Джерси', price: 160 },
+      { id: 'jacket', name: 'Куртка', price: 320 }
     ];
     const COLORS = ['#22d3ee', '#f97316', '#ec4899', '#eab308', '#a855f7', '#22c55e'];
 
-    let wallet = parseInt(safeGet('tryukach_wallet', '120'), 10) || 120;
+    let wallet = parseInt(safeGet('tryukach_wallet', '150'), 10) || 150;
     let owned = new Set(JSON.parse(safeGet('tryukach_owned', '["26","classic","hoodie"]')));
     let equipped = JSON.parse(safeGet('tryukach_eq', '{"wheel":"26","frame":"classic","outfit":"hoodie","color":"#22d3ee"}'));
 
@@ -396,44 +421,94 @@
     let particles = [], collectibles = [], ramps = [], trickTimeout = null;
 
     const MAPS = [
-      { name: 'Парк',      baseAmp: 46, rampBase: 76,  lenBase: 92,  color: '#22d3ee', skyTop: '#070d1c', skyBot: '#132238' },
-      { name: 'Трамплины', baseAmp: 78, rampBase: 122, lenBase: 108, color: '#fbbf24', skyTop: '#120b24', skyBot: '#291642' },
-      { name: 'Хардкор',   baseAmp: 105, rampBase: 158, lenBase: 126, color: '#f472b6', skyTop: '#1f0814', skyBot: '#3b1024' }
+      { name: 'Неон Сити',     baseAmp: 48,  rampBase: 76,  lenBase: 92,  color: '#22d3ee', skyTop: '#060c1f', skyBot: '#132544', vibe: 'city' },
+      { name: 'Закатный Парк', baseAmp: 82,  rampBase: 120, lenBase: 108, color: '#fb923c', skyTop: '#240f26', skyBot: '#5c241e', vibe: 'sunset' },
+      { name: 'Кибер-Ад',      baseAmp: 108, rampBase: 158, lenBase: 124, color: '#f472b6', skyTop: '#1c0512', skyBot: '#3d0c28', vibe: 'cyber' }
     ];
 
     const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
-    // Ослабленная гравитация для сальто вперёд/назад
-    engine.gravity.y = 0.30;
+    // Более лёгкая гравитация для комфортных сальто вперёд/назад
+    engine.gravity.y = 0.26;
 
     let frameBody, rearWheel, frontWheel, headSensor, trackPoints = [], trackSurfaces = [];
 
+    function getWheelRadius() { return (WHEEL_OPTS.find(w => w.id === equipped.wheel) || WHEEL_OPTS[0]).radius; }
     function saveShop() {
       safeSet('tryukach_wallet', String(wallet));
       safeSet('tryukach_owned', JSON.stringify([...owned]));
       safeSet('tryukach_eq', JSON.stringify(equipped));
     }
 
+    // Отрисовка превью велосипеда с райдером в магазине
+    function drawShopPreview() {
+      const w = pCanvas.width, h = pCanvas.height;
+      pCtx.clearRect(0, 0, w, h);
+
+      // Пол и тень
+      pCtx.fillStyle = 'rgba(255,255,255,0.06)';
+      pCtx.fillRect(0, h - 22, w, 22);
+      pCtx.fillStyle = 'rgba(0,0,0,0.45)';
+      pCtx.beginPath(); pCtx.ellipse(w / 2, h - 22, 66, 8, 0, 0, Math.PI * 2); pCtx.fill();
+
+      const r = getWheelRadius();
+      const cx = w / 2, groundY = h - 24;
+      const rx = cx - 44, fx = cx + 44, wy = groundY - r;
+      const col = equipped.color;
+
+      // Колёса
+      for (const wx of [rx, fx]) {
+        pCtx.save(); pCtx.translate(wx, wy);
+        pCtx.strokeStyle = '#0f172a'; pCtx.lineWidth = r > 20 ? 7 : 5; pCtx.beginPath(); pCtx.arc(0, 0, r, 0, Math.PI * 2); pCtx.stroke();
+        pCtx.strokeStyle = col; pCtx.lineWidth = 2.2; pCtx.beginPath(); pCtx.arc(0, 0, r - 4, 0, Math.PI * 2); pCtx.stroke();
+        pCtx.strokeStyle = 'rgba(226,232,240,0.6)'; pCtx.lineWidth = 1.2;
+        for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; pCtx.beginPath(); pCtx.moveTo(0, 0); pCtx.lineTo(Math.cos(a) * (r - 4), Math.sin(a) * (r - 4)); pCtx.stroke(); }
+        pCtx.restore();
+      }
+
+      // Рама
+      const pSeat = { x: cx - 18, y: wy - 36 };
+      const pBB   = { x: cx - 4,  y: wy - 8 };
+      const pHead = { x: cx + 26, y: wy - 34 };
+      pCtx.strokeStyle = col;
+      pCtx.lineWidth = equipped.frame === 'aero' ? 7.5 : (equipped.frame === 'cyber' ? 6.5 : 5);
+      pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
+      pCtx.beginPath();
+      pCtx.moveTo(rx, wy); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.lineTo(pHead.x, pHead.y); pCtx.lineTo(pBB.x, pBB.y); pCtx.lineTo(rx, wy);
+      pCtx.moveTo(pBB.x, pBB.y); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.moveTo(pHead.x, pHead.y); pCtx.lineTo(fx, wy);
+      pCtx.stroke();
+
+      // Седло и руль
+      pCtx.strokeStyle = '#f8fafc'; pCtx.lineWidth = 4;
+      pCtx.beginPath(); pCtx.moveTo(pSeat.x - 10, pSeat.y - 2); pCtx.lineTo(pSeat.x + 8, pSeat.y - 2); pCtx.stroke();
+      pCtx.beginPath(); pCtx.moveTo(pHead.x - 4, pHead.y - 9); pCtx.lineTo(pHead.x + 9, pHead.y - 4); pCtx.stroke();
+
+      // Райдер
+      const outfitCol = equipped.outfit === 'jersey' ? '#38bdf8' : (equipped.outfit === 'jacket' ? '#f59e0b' : '#e2e8f0');
+      pCtx.strokeStyle = outfitCol; pCtx.lineWidth = equipped.outfit === 'jacket' ? 9 : 6.5;
+      pCtx.beginPath(); pCtx.moveTo(pSeat.x, pSeat.y - 2); pCtx.lineTo(pSeat.x + 12, pSeat.y - 26); pCtx.stroke();
+      pCtx.strokeStyle = col; pCtx.lineWidth = 4.5;
+      pCtx.beginPath(); pCtx.moveTo(pSeat.x + 10, pSeat.y - 22); pCtx.lineTo(pHead.x + 3, pHead.y - 6); pCtx.stroke();
+      pCtx.fillStyle = '#ffffff'; pCtx.beginPath(); pCtx.arc(pSeat.x + 14, pSeat.y - 34, 11.5, 0, Math.PI * 2); pCtx.fill();
+      pCtx.fillStyle = '#0f172a'; pCtx.beginPath(); pCtx.roundRect(pSeat.x + 16, pSeat.y - 38, 9, 6, 2); pCtx.fill();
+    }
+
     function renderShopSection(containerId, items, key) {
       const box = document.getElementById(containerId);
       box.innerHTML = '';
       for (const it of items) {
-        const isOwned = owned.has(it.id);
-        const isEq = equipped[key] === it.id;
+        const isOwned = owned.has(it.id), isEq = equipped[key] === it.id;
         const el = document.createElement('div');
         el.className = 'shop-item' + (isEq ? ' active' : '');
         el.innerHTML = `${it.name}<span class="shop-price">${isEq ? 'Надето' : (isOwned ? 'Надеть' : `🪙 ${it.price}`)}</span>`;
         el.onclick = () => {
           unlockAudio();
           if (isOwned) {
-            equipped[key] = it.id;
-            saveShop(); renderShop(); initWorld(false);
+            equipped[key] = it.id; saveShop(); renderShop(); initWorld(false);
           } else if (wallet >= it.price) {
             wallet -= it.price; owned.add(it.id); equipped[key] = it.id;
             playTone(700, 0.14, 'triangle', 0.09, 1050);
             saveShop(); renderShop(); initWorld(false);
-          } else {
-            playTone(180, 0.12, 'sawtooth', 0.06);
-          }
+          } else playTone(180, 0.12, 'sawtooth', 0.06);
         };
         box.appendChild(el);
       }
@@ -453,6 +528,7 @@
         s.onclick = () => { equipped.color = col; saveShop(); renderShop(); };
         swBox.appendChild(s);
       }
+      drawShopPreview();
     }
 
     function hideAllOverlays() {
@@ -483,15 +559,14 @@
           unlockAudio();
           if (currentMap === 2 && !isVip) { showOverlay('vipOverlay'); return; }
           if (!unlocked) return;
-          currentLevel = l;
-          startLevel();
+          currentLevel = l; startLevel();
         };
         grid.appendChild(btn);
       }
       document.querySelectorAll('.map-tab').forEach(t => {
         const m = parseInt(t.dataset.map, 10);
         t.classList.toggle('active', m === currentMap);
-        t.innerText = m === 2 ? (isVip ? 'Хардкор' : 'Хардкор 🔒') : MAPS[m].name;
+        t.innerText = m === 2 ? (isVip ? 'Кибер-Ад' : 'Кибер-Ад 🔒') : MAPS[m].name;
       });
       document.getElementById('menuBest').innerText = `🪙 ${wallet} • Рекорд: ${bestScore} • Пройдено: ${clearedSet.size}/30`;
     }
@@ -509,12 +584,17 @@
       }
     }
 
-    // Длинные неповторяющиеся трассы с разными материалами рамп и покрытий
+    function updateFuelHud() {
+      const fBar = document.getElementById('fuelBar');
+      fBar.style.width = `${Math.max(0, Math.min(100, fuel))}%`;
+      fBar.style.background = fuel < 25 ? '#ef4444' : '#22c55e';
+    }
+
     function buildTrack() {
       trackPoints = []; trackSurfaces = []; collectibles = []; ramps = [];
       const mapCfg = MAPS[currentMap];
       const diff = currentLevel / 9;
-      const seed = (currentMap + 1) * 997 + (currentLevel + 1) * 211;
+      const seed = (currentMap + 1) * 1009 + (currentLevel + 1) * 313;
       const rand = (n) => { const v = Math.sin(seed * 19.31 + n * 97.73) * 43758.5453; return v - Math.floor(v); };
 
       const count = mapCfg.lenBase + currentLevel * 6;
@@ -522,38 +602,28 @@
 
       for (let i = 0; i < count; i++) {
         trackPoints.push({ x, y });
-        const step = 148 + Math.floor(rand(i) * 48);
+        const step = 148 + Math.floor(rand(i) * 46);
         x += step;
 
         let surface = 'asphalt';
-        const block = Math.floor(i / 18);
+        const block = Math.floor(i / 16);
         if (i > 6 && i < count - 6) {
-          if (block % 3 === 1 && (currentMap >= 1 || currentLevel >= 2)) surface = 'ice';
-          if (block % 3 === 2 && (currentMap >= 1 || currentLevel >= 4)) surface = 'sand';
+          if (block % 3 === 1 && (currentMap >= 1 || currentLevel >= 1)) surface = 'ice';
+          if (block % 3 === 2 && (currentMap >= 1 || currentLevel >= 3)) surface = 'sand';
         }
         trackSurfaces.push(surface);
 
-        if (i < 4 || i >= count - 4) {
-          y = height * 0.68;
-        } else {
-          const wave = Math.sin(i * (0.29 + diff * 0.25) + seed * 0.03) * (mapCfg.baseAmp * (0.8 + diff * 0.9));
-          const kicker = (i % 9 === 0) ? -(mapCfg.rampBase * (0.7 + rand(i + 30) * 0.65)) : 0;
-          const drop = (i % 13 === 5) ? (45 + diff * 42) : 0;
+        if (i < 4 || i >= count - 4) y = height * 0.68;
+        else {
+          const wave = Math.sin(i * (0.31 + diff * 0.24) + seed * 0.04) * (mapCfg.baseAmp * (0.78 + diff * 0.85));
+          const kicker = (i % 8 === 0) ? -(mapCfg.rampBase * (0.7 + rand(i + 30) * 0.6)) : 0;
+          const drop = (i % 12 === 5) ? (44 + diff * 42) : 0;
           y = Math.min(height * 0.86, Math.max(height * 0.20, height * 0.66 + wave + kicker + drop));
         }
 
         if (i > 5 && i < count - 5) {
-          if (i % 9 === 0) {
-            const mat = (i % 27 === 0) ? 'metal' : (surface === 'ice' ? 'ice' : 'wood');
-            ramps.push({ x: x - step * 0.4, y, mat, triggered: false });
-          }
-          if (rand(i + 120) > 0.48) {
-            collectibles.push({ x: x - step * 0.5, y: y - 78 - rand(i + 250) * 48, type: 'coin', taken: false });
-          }
-          // Редкий заряд (~раз в 26 сегментов)
-          if (i > 18 && i % 26 === 0) {
-            collectibles.push({ x: x - step * 0.5, y: y - 72, type: 'fuel', taken: false });
-          }
+          if (rand(i + 120) > 0.48) collectibles.push({ x: x - step * 0.5, y: y - 78 - rand(i + 250) * 48, type: 'coin', taken: false });
+          if (i > 14 && i % 20 === 0) collectibles.push({ x: x - step * 0.5, y: y - 66, type: 'fuel', taken: false });
         }
       }
       finishX = trackPoints[trackPoints.length - 4].x;
@@ -561,17 +631,19 @@
       for (let i = 0; i < trackPoints.length - 1; i++) {
         const p1 = trackPoints[i], p2 = trackPoints[i + 1];
         const surf = trackSurfaces[i];
-        const friction = surf === 'ice' ? 0.12 : (surf === 'sand' ? 2.5 : 1.05);
+        const friction = surf === 'ice' ? 0.14 : (surf === 'sand' ? 2.4 : 1.05);
         const len = Math.hypot(p2.x - p1.x, p2.y - p1.y) + 18;
-        const seg = Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, {
-          isStatic: true, angle: Math.atan2(p2.y - p1.y, p2.x - p1.x), friction, restitution: surf === 'ice' ? 0.18 : 0.05, label: 'ground'
-        });
-        Composite.add(engine.world, seg);
-      }
-    }
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        Composite.add(engine.world, Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, {
+          isStatic: true, angle, friction, restitution: surf === 'ice' ? 0.16 : 0.05, label: 'ground'
+        }));
 
-    function getWheelRadius() {
-      return (WHEEL_OPTS.find(w => w.id === equipped.wheel) || WHEEL_OPTS[0]).radius;
+        // Трамплины строго прижаты к координатам и наклону сегмента дороги
+        if (i > 5 && i < trackPoints.length - 6 && i % 8 === 0) {
+          const mat = (i % 24 === 0) ? 'metal' : (surf === 'ice' ? 'ice' : 'wood');
+          ramps.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, angle, mat, triggered: false });
+        }
+      }
     }
 
     function initWorld(enterPlaying) {
@@ -579,13 +651,13 @@
       particles = []; buildTrack();
       flips = 0; airFlipChain = 0; score = 0; coinsCollected = 0;
       fuel = 100; wheelieTimer = 0; lastAngle = 0; accAngle = 0; riderLean = 0; shakePower = 0;
+      updateFuelHud();
 
       const r = getWheelRadius();
       const x = startX, y = height * 0.54, bikeGroup = Body.nextGroup(true);
-      frameBody = Bodies.rectangle(x, y, 66, 12, { collisionFilter: { group: bikeGroup }, density: 0.0026, friction: 0.4, frictionAir: 0.012, label: 'chassis' });
-      rearWheel = Bodies.circle(x - 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.85, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
-      frontWheel = Bodies.circle(x + 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.65, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
-      // Голова жёстко привязана сверху рамы, но не сталкивается с землёй ниже оси
+      frameBody = Bodies.rectangle(x, y, 66, 12, { collisionFilter: { group: bikeGroup }, density: 0.0024, friction: 0.35, frictionAir: 0.008, label: 'chassis' });
+      rearWheel = Bodies.circle(x - 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.85, restitution: 0.08, frictionAir: 0.007, label: 'wheel' });
+      frontWheel = Bodies.circle(x + 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.65, restitution: 0.08, frictionAir: 0.007, label: 'wheel' });
       headSensor = Bodies.circle(x - 4, y - 36, 9, { collisionFilter: { group: bikeGroup }, isSensor: true, density: 0.0001, label: 'head' });
 
       Composite.add(engine.world, [
@@ -613,9 +685,7 @@
         score += (350 + (currentLevel + 1) * 45) * mult;
         wallet += 50 * mult;
         playTone(587, 0.2, 'triangle', 0.1, 960);
-      } else {
-        playTone(170, 0.26, 'sawtooth', 0.1, 75);
-      }
+      } else playTone(170, 0.26, 'sawtooth', 0.1, 75);
       if (score > bestScore) { bestScore = score; safeSet('tryukach_best', String(bestScore)); }
       saveShop();
       document.getElementById('endTitle').innerText = title;
@@ -628,8 +698,7 @@
       if (gameState !== 'playing') return;
       for (const pair of e.pairs) {
         const a = pair.bodyA.label, b = pair.bodyB.label;
-        // Падение засчитываем только если байк реально перевёрнут вверх колёсами на землю
-        const upsideDown = Math.abs(Math.cos(frameBody.angle)) < 0.35 && frameBody.angle > 1.0 || frameBody.angle < -2.3;
+        const upsideDown = Math.abs(Math.cos(frameBody.angle)) < 0.35 && (frameBody.angle > 1.0 || frameBody.angle < -2.3);
         if (((a === 'head' && b === 'ground') || (b === 'head' && a === 'ground')) && upsideDown) {
           shakePower = 9;
           spawnParticles(headSensor.position.x, headSensor.position.y, '#ef4444', 16, 3.5);
@@ -660,6 +729,16 @@
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = false;
       if (e.code === 'KeyQ' || e.code === 'ArrowUp') input.left = false;
       if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = false;
+    });
+
+    // Закрытие любой вкладки по крестику ×
+    document.querySelectorAll('.close-x').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.close;
+        if (target === 'menu') { hideAllOverlays(); gameState = 'playing'; }
+        else if (target === 'end') { showOverlay('menuOverlay'); }
+        else { showOverlay('menuOverlay'); }
+      };
     });
 
     function enterFromSplash() {
@@ -743,11 +822,10 @@
       const surf = trackSurfaces[idx] || 'asphalt';
       const surfSpeed = surf === 'ice' ? 0.64 : (surf === 'sand' ? 0.36 : 0.52);
 
-      // Энергия тратится заметно и без регенерации
-      const fuelDrain = isVip ? 0.11 : 0.16;
+      const fuelDrain = isVip ? 0.095 : 0.135;
       if (input.gas && fuel > 0) {
         fuel = Math.max(0, fuel - fuelDrain);
-        Body.setAngularVelocity(rearWheel, Math.min(surfSpeed, rearWheel.angularVelocity + 0.042));
+        Body.setAngularVelocity(rearWheel, Math.min(surfSpeed, rearWheel.angularVelocity + 0.044));
         Body.setAngularVelocity(frontWheel, Math.min(surfSpeed * 0.9, frontWheel.angularVelocity + 0.018));
         if (Math.random() < 0.3) spawnParticles(rearWheel.position.x, rearWheel.position.y + getWheelRadius(), equipped.color, 1, 1.5);
       }
@@ -756,49 +834,53 @@
         Body.setAngularVelocity(frontWheel, Math.max(-0.35, frontWheel.angularVelocity - 0.025));
       }
 
-      const targetLean = input.left ? -0.32 : (input.right ? 0.32 : 0);
-      riderLean += (targetLean - riderLean) * 0.16;
-      const spinPower = isVip ? 0.024 : 0.019;
-      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.24, frameBody.angularVelocity - spinPower));
-      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.24, frameBody.angularVelocity + spinPower));
+      // Лёгкие и быстрые трюки в воздухе
+      const targetLean = input.left ? -0.34 : (input.right ? 0.34 : 0);
+      riderLean += (targetLean - riderLean) * 0.18;
+      const spinPower = isVip ? 0.034 : 0.028;
+      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.32, frameBody.angularVelocity - spinPower));
+      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.32, frameBody.angularVelocity + spinPower));
 
-      // Рампы из разных материалов
+      // Толчок от трамплина, строго прижатого к дороге
       for (const r of ramps) {
-        if (!r.triggered && Math.hypot(frameBody.position.x - r.x, frameBody.position.y - r.y) < 62) {
+        if (!r.triggered && Math.hypot(frameBody.position.x - r.mx, frameBody.position.y - r.my) < 64) {
           r.triggered = true;
-          const boostX = r.mat === 'metal' ? 6.8 : (r.mat === 'ice' ? 5.6 : 4.5);
-          const boostY = r.mat === 'metal' ? -6.4 : (r.mat === 'ice' ? -5.0 : -4.4);
-          Body.setVelocity(frameBody, { x: frameBody.velocity.x + boostX, y: frameBody.velocity.y + boostY });
-          playTone(r.mat === 'metal' ? 520 : 380, 0.16, 'triangle', 0.08, 860);
+          const power = r.mat === 'metal' ? 9.5 : (r.mat === 'ice' ? 7.8 : 6.6);
+          Body.setVelocity(frameBody, {
+            x: frameBody.velocity.x + Math.cos(r.angle) * power + 2.0,
+            y: frameBody.velocity.y - Math.abs(Math.sin(r.angle)) * power - 5.2
+          });
+          playTone(r.mat === 'metal' ? 540 : 390, 0.16, 'triangle', 0.08, 880);
           score += 110 * mult;
-          showTrick(r.mat === 'metal' ? '⚙ МЕТАЛЛ-БУСТ!' : (r.mat === 'ice' ? '❄ ЛЁД-ВЫЛЕТ!' : '🪵 ДЕРЕВО-РАМПА!'));
+          showTrick(r.mat === 'metal' ? '⚙ МЕТАЛЛ-ВЫЛЕТ!' : (r.mat === 'ice' ? '❄ ЛЁД-БУСТ!' : '🪵 ТРАМПЛИН!'));
         }
       }
 
-      if (fuel <= 0 && Math.abs(frameBody.velocity.x) < 0.35) finishRun(false, '⛽ Закончился заряд!');
-
+      // Забор энергии — сразу поднимает шкалу fuel
       for (const c of collectibles) {
         if (c.taken) continue;
-        if (Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y) < 52) {
+        if (Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y) < 58) {
           c.taken = true;
           if (c.type === 'coin') {
             coinsCollected += 1; score += 40 * mult;
             playTone(920, 0.08, 'triangle', 0.08, 1280);
           } else {
-            // Редкая канистра даёт лишь +22% заряда
-            fuel = Math.min(100, fuel + 22);
-            playTone(460, 0.16, 'sine', 0.08, 720);
-            showTrick('⚡ +22% ЗАРЯДА');
+            fuel = Math.min(100, fuel + 35);
+            updateFuelHud();
+            playTone(460, 0.16, 'sine', 0.09, 780);
+            showTrick('⚡ +35% ЭНЕРГИИ');
           }
         }
       }
+
+      if (fuel <= 0 && Math.abs(frameBody.velocity.x) < 0.25) finishRun(false, '⛽ Закончилась энергия!');
 
       let delta = frameBody.angle - lastAngle;
       if (delta > Math.PI) delta -= Math.PI * 2;
       if (delta < -Math.PI) delta += Math.PI * 2;
       accAngle += delta; lastAngle = frameBody.angle;
 
-      if (Math.abs(accAngle) >= Math.PI * 1.72) {
+      if (Math.abs(accAngle) >= Math.PI * 1.65) {
         const isBack = accAngle < 0;
         airFlipChain += 1; flips += 1;
         const pts = (200 + airFlipChain * 100) * mult;
@@ -825,18 +907,15 @@
       document.getElementById('speedHud').innerText = `${speedKmh} км/ч`;
       document.getElementById('flipsHud').innerText = `Флипы: ${flips}`;
       document.getElementById('progressBar').style.width = `${prog}%`;
-      const fBar = document.getElementById('fuelBar');
-      fBar.style.width = `${fuel}%`; fBar.style.background = fuel < 25 ? '#ef4444' : '#22c55e';
+      updateFuelHud();
     });
 
     function drawBike() {
       if (!frameBody || !rearWheel || !frontWheel) return;
       const r = getWheelRadius();
       const rx = rearWheel.position.x, ry = rearWheel.position.y, fx = frontWheel.position.x, fy = frontWheel.position.y;
-      const cx = frameBody.position.x, cy = frameBody.position.y, ang = frameBody.angle;
-      const col = equipped.color;
+      const cx = frameBody.position.x, cy = frameBody.position.y, ang = frameBody.angle, col = equipped.color;
 
-      // Колёса выбранного размера
       for (const w of [rearWheel, frontWheel]) {
         ctx.save(); ctx.translate(w.position.x, w.position.y); ctx.rotate(w.angle);
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = r > 20 ? 6 : 4.5; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
@@ -845,8 +924,6 @@
         for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 3), Math.sin(a) * (r - 3)); ctx.stroke(); }
         ctx.restore();
       }
-
-      // Рама выбранного дизайна
       ctx.save();
       ctx.strokeStyle = col;
       ctx.lineWidth = equipped.frame === 'aero' ? 6.5 : (equipped.frame === 'cyber' ? 5.5 : 4.5);
@@ -859,12 +936,10 @@
       ctx.moveTo(pBB.x, pBB.y); ctx.lineTo(pSeat.x, pSeat.y); ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(fx, fy);
       ctx.stroke();
 
-      // Седло и руль
       ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(pSeat.x - 9, pSeat.y - 2); ctx.lineTo(pSeat.x + 7, pSeat.y - 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(pHead.x - 4, pHead.y - 9); ctx.lineTo(pHead.x + 7, pHead.y - 4); ctx.stroke();
 
-      // Райдер с одеждой и защитой головы от провала под раму
       ctx.save();
       ctx.translate(pSeat.x, pSeat.y - 2);
       ctx.rotate(ang + riderLean);
@@ -882,7 +957,8 @@
     initWorld(false); renderLevelsGrid(); renderShop(); syncAudioUI();
 
     function loop(now = 0) {
-      const timeScale = slowMo ? 0.35 : 1;
+      // Слоу-мо 0.5x
+      const timeScale = slowMo ? 0.5 : 1;
       if (gameState === 'playing') Engine.update(engine, (1000 / 60) * timeScale);
 
       width = canvas.width = window.innerWidth || 390; height = canvas.height = window.innerHeight || 700;
@@ -900,6 +976,18 @@
       const by = frameBody ? frameBody.position.y : height * 0.54;
       const camX = bx - width * 0.3 + shakeX, camY = by - height * 0.56 + shakeY;
 
+      // Атмосферный фон (вайб карты)
+      ctx.fillStyle = mapCfg.vibe === 'sunset' ? 'rgba(251,146,60,0.18)' : (mapCfg.vibe === 'cyber' ? 'rgba(244,114,182,0.14)' : 'rgba(56,189,248,0.1)');
+      for (let i = -2; i < 16; i++) {
+        const px = ((i * 120) - (camX * 0.14) % 1920 + 1920) % 1920 - 180;
+        const bh = 90 + ((i * 53) % 160);
+        if (mapCfg.vibe === 'sunset') {
+          ctx.beginPath(); ctx.moveTo(px - 60, height); ctx.lineTo(px + 20, height - bh); ctx.lineTo(px + 100, height); ctx.closePath(); ctx.fill();
+        } else {
+          ctx.fillRect(px, height - bh - 20, 68, bh + 20);
+        }
+      }
+
       ctx.save(); ctx.translate(-camX, -camY);
       if (trackPoints.length) {
         ctx.beginPath(); ctx.moveTo(trackPoints[0].x, trackPoints[0].y);
@@ -916,10 +1004,15 @@
         }
       }
 
+      // Трамплины строго вдоль поверхности дороги
       for (const r of ramps) {
-        ctx.fillStyle = r.triggered ? '#475569' : (r.mat === 'metal' ? '#94a3b8' : (r.mat === 'ice' ? '#38bdf8' : '#b45309'));
-        ctx.beginPath(); ctx.moveTo(r.x - 24, r.y + 8); ctx.lineTo(r.x + 22, r.y - 14); ctx.lineTo(r.x + 26, r.y + 8); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = r.triggered ? '#475569' : (r.mat === 'metal' ? '#cbd5e1' : (r.mat === 'ice' ? '#38bdf8' : '#b45309'));
+        ctx.lineWidth = 12; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(r.x1, r.y1); ctx.lineTo(r.x2, r.y2); ctx.stroke();
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(r.x1, r.y1 - 8); ctx.lineTo(r.x2, r.y2 - 8); ctx.stroke();
       }
+
       for (const c of collectibles) {
         if (c.taken) continue;
         if (c.type === 'coin') { ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, Math.PI * 2); ctx.fill(); }
