@@ -182,7 +182,7 @@
   <div class="splash" id="splashScreen">
     <div class="splash-glow"></div>
     <div class="splash-title">ТрюКАЧ</div>
-    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • HD-рендер</div>
+    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • Баллистика</div>
     <button class="splash-btn" id="splashEnterBtn" type="button">Войти в игру</button>
   </div>
 
@@ -404,7 +404,9 @@
     ];
 
     const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
-    engine.gravity.y = 0.26;
+    // Лёгкая аркадная гравитация для затяжных сальто
+    engine.gravity.y = 0.145;
+    const AIR_GRAVITY_FACTOR = 0.040;
 
     let frameBody, rearWheel, frontWheel, headSensor, trackPoints = [], trackSurfaces = [];
 
@@ -509,57 +511,84 @@
       fBar.style.background = fuel < 25 ? '#ef4444' : 'linear-gradient(90deg, #22c55e, #a3e635)';
     }
 
+    // Баллистический генератор трассы: приземление рассчитывается с учётом гравитации
     function buildTrack() {
       const viewH = window.innerHeight || 700;
       trackPoints = []; trackSurfaces = []; collectibles = []; ramps = [];
-      const mapCfg = MAPS[currentMap], diff = currentLevel / 9;
-      const seed = (currentMap + 1) * 1009 + (currentLevel + 1) * 313;
-      const rand = (n) => { const v = Math.sin(seed * 19.31 + n * 97.73) * 43758.5453; return v - Math.floor(v); };
+      const diff = currentLevel / 9;
 
-      const count = mapCfg.lenBase + currentLevel * 6;
-      let x = -220, y = viewH * 0.68;
+      const launchVx = 8.4 + currentMap * 0.9 + diff * 1.4;
+      const launchVy = 5.4 + currentMap * 0.6 + diff * 0.9;
+      const flightTimeFrames = (2 * launchVy) / AIR_GRAVITY_FACTOR;
+      const landingDist = Math.round(launchVx * flightTimeFrames * 0.56);
 
-      for (let i = 0; i < count; i++) {
+      let x = -220;
+      let y = viewH * 0.68;
+
+      for (let i = 0; i < 4; i++) {
         trackPoints.push({ x, y });
-        const step = 145 + Math.floor(rand(i) * 52);
-        x += step;
+        trackSurfaces.push('asphalt');
+        x += 170;
+      }
 
-        let surface = 'asphalt';
-        const block = Math.floor(i / 15);
-        if (i > 6 && i < count - 6) {
-          if (block % 3 === 1 && (currentMap >= 1 || currentLevel >= 1)) surface = 'ice';
-          if (block % 3 === 2 && (currentMap >= 1 || currentLevel >= 3)) surface = 'sand';
+      const totalJumps = 10 + currentLevel * 2;
+      for (let j = 0; j < totalJumps; j++) {
+        const surface = (j % 3 === 1 && currentMap >= 1) ? 'ice' : ((j % 4 === 2 && currentLevel >= 2) ? 'sand' : 'asphalt');
+
+        const runStart = { x, y };
+        x += 180;
+        const rampTop = { x, y: Math.max(viewH * 0.28, y - 42 - currentMap * 10) };
+        trackPoints.push(runStart, rampTop);
+        trackSurfaces.push(surface, surface);
+
+        const rampMat = (j % 3 === 0) ? 'metal' : (surface === 'ice' ? 'ice' : 'wood');
+        ramps.push({
+          x1: runStart.x, y1: runStart.y,
+          x2: rampTop.x,  y2: rampTop.y,
+          mx: (runStart.x + rampTop.x) / 2,
+          my: (runStart.y + rampTop.y) / 2,
+          angle: Math.atan2(rampTop.y - runStart.y, rampTop.x - runStart.x),
+          mat: rampMat,
+          launchVx,
+          launchVy,
+          triggered: false
+        });
+
+        const midX = rampTop.x + landingDist * 0.5;
+        const peakY = rampTop.y - ((launchVy * launchVy) / (2 * AIR_GRAVITY_FACTOR)) * 0.42;
+        collectibles.push({ x: rampTop.x + landingDist * 0.3, y: peakY + 28, type: 'coin', taken: false });
+        collectibles.push({ x: midX,                          y: peakY,      type: 'coin', taken: false });
+        collectibles.push({ x: rampTop.x + landingDist * 0.7, y: peakY + 28, type: 'coin', taken: false });
+        if (j % 2 === 1) {
+          collectibles.push({ x: rampTop.x + landingDist * 0.85, y: rampTop.y - 30, type: 'fuel', taken: false });
         }
+
+        const landX = rampTop.x + landingDist;
+        const landY = Math.min(viewH * 0.82, Math.max(viewH * 0.34, rampTop.y + 32));
+        trackPoints.push({ x: landX - 110, y: landY - 36 });
+        trackSurfaces.push(surface);
+        trackPoints.push({ x: landX + 190, y: landY + 24 });
         trackSurfaces.push(surface);
 
-        if (i < 4 || i >= count - 4) y = viewH * 0.68;
-        else {
-          const pattern = Math.floor(i / 12) % 4;
-          const amp = mapCfg.baseAmp * (0.75 + diff * 0.85);
-          if (pattern === 0) y = viewH * 0.66 + Math.sin(i * 0.55) * amp;
-          else if (pattern === 1) y = viewH * 0.66 - (i % 12 < 5 ? mapCfg.rampBase * 0.75 : 0);
-          else if (pattern === 2) y = viewH * 0.68 + ((i % 4 === 0) ? -mapCfg.rampBase * 0.95 : 22);
-          else y = viewH * 0.62 + Math.cos(i * 0.8 + seed) * amp * 1.1;
-          y = Math.min(viewH * 0.86, Math.max(viewH * 0.20, y));
-        }
-
-        if (i > 5 && i < count - 5) {
-          if (rand(i + 120) > 0.45) collectibles.push({ x: x - step * 0.5, y: y - 76 - rand(i + 250) * 45, type: 'coin', taken: false });
-          if (i > 12 && i % 16 === 0) collectibles.push({ x: x - step * 0.5, y: y - 66, type: 'fuel', taken: false });
-        }
+        x = landX + 260;
+        y = landY + 24;
       }
-      finishX = trackPoints[trackPoints.length - 4].x;
+
+      finishX = x + 120;
+      for (let i = 0; i < 4; i++) {
+        trackPoints.push({ x, y });
+        trackSurfaces.push('asphalt');
+        x += 200;
+      }
 
       for (let i = 0; i < trackPoints.length - 1; i++) {
         const p1 = trackPoints[i], p2 = trackPoints[i + 1], surf = trackSurfaces[i];
         const friction = surf === 'ice' ? 0.14 : (surf === 'sand' ? 2.4 : 1.05);
         const len = Math.hypot(p2.x - p1.x, p2.y - p1.y) + 18;
         const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        Composite.add(engine.world, Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, { isStatic: true, angle, friction, restitution: surf === 'ice' ? 0.16 : 0.05, label: 'ground' }));
-        if (i > 5 && i < trackPoints.length - 6 && i % 8 === 0) {
-          const mat = (i % 24 === 0) ? 'metal' : (surf === 'ice' ? 'ice' : 'wood');
-          ramps.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, angle, mat, triggered: false });
-        }
+        Composite.add(engine.world, Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, {
+          isStatic: true, angle, friction, restitution: surf === 'ice' ? 0.14 : 0.04, label: 'ground'
+        }));
       }
     }
 
@@ -639,7 +668,6 @@
     }
     bindPad('gasBtn', 'gas'); bindPad('brakeBtn', 'brake'); bindPad('tiltLeft', 'left'); bindPad('tiltRight', 'right');
 
-    // Управление с клавиатуры (ПК / эмулятор)
     window.addEventListener('keydown', (e) => {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = true;
       if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.brake = true;
@@ -732,18 +760,21 @@
         Body.setAngularVelocity(frontWheel, Math.max(-0.35, frontWheel.angularVelocity - 0.025));
       }
       riderLean += ((input.left ? -0.34 : (input.right ? 0.34 : 0)) - riderLean) * 0.18;
-      const spinPower = isVip ? 0.034 : 0.028;
-      if (input.left) Body.setAngularVelocity(frameBody, Math.max(-0.32, frameBody.angularVelocity - spinPower));
-      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.32, frameBody.angularVelocity + spinPower));
+      const spinPower = isVip ? 0.044 : 0.038;
+      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.38, frameBody.angularVelocity - spinPower));
+      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.38, frameBody.angularVelocity + spinPower));
 
       for (const r of ramps) {
-        if (!r.triggered && Math.hypot(frameBody.position.x - r.mx, frameBody.position.y - r.my) < 64) {
+        if (!r.triggered && Math.hypot(frameBody.position.x - r.x2, frameBody.position.y - r.y2) < 62) {
           r.triggered = true;
-          const power = r.mat === 'metal' ? 9.5 : (r.mat === 'ice' ? 7.8 : 6.6);
-          Body.setVelocity(frameBody, { x: frameBody.velocity.x + Math.cos(r.angle) * power + 2.0, y: frameBody.velocity.y - Math.abs(Math.sin(r.angle)) * power - 5.2 });
+          const matBonus = r.mat === 'metal' ? 1.04 : (r.mat === 'ice' ? 1.02 : 1.0);
+          Body.setVelocity(frameBody, {
+            x: Math.max(frameBody.velocity.x, r.launchVx) * matBonus,
+            y: -r.launchVy * matBonus
+          });
           score += 110 * mult;
-          spawnParticles(r.mx, r.my - 8, '#22c55e', 10, 3);
-          showTrick(r.mat === 'metal' ? '⚙ МЕТАЛЛ-ВЫЛЕТ!' : (r.mat === 'ice' ? '❄ ЛЁД-БУСТ!' : '🪵 ТРАМПЛИН!'));
+          spawnParticles(r.x2, r.y2 - 8, '#22c55e', 12, 3);
+          showTrick(r.mat === 'metal' ? '⚙ ИДЕАЛЬНЫЙ ВЫЛЕТ!' : (r.mat === 'ice' ? '❄ ЛЁД-БУСТ!' : '🚀 ТРАМПЛИН!'));
         }
       }
 
@@ -859,7 +890,6 @@
       const by = frameBody ? frameBody.position.y : cssH * 0.54;
       const camX = bx - cssW * 0.3 + shakeX, camY = by - cssH * 0.56 + shakeY;
 
-      // Параллакс-фон (Неон Сити / Закатный Парк / Кибер-Ад)
       ctx.fillStyle = mapCfg.vibe === 'sunset' ? 'rgba(251,146,60,0.18)' : (mapCfg.vibe === 'cyber' ? 'rgba(244,114,182,0.15)' : 'rgba(56,189,248,0.11)');
       for (let i = -2; i < 16; i++) {
         const px = ((i * 120) - (camX * 0.14) % 1920 + 1920) % 1920 - 180;
