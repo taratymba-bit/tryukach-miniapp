@@ -94,13 +94,14 @@
 
     .overlay {
       position: fixed; inset: 0;
-      background: rgba(5, 8, 17, 0.86);
+      background: rgba(5, 8, 17, 0.88);
       backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
-      z-index: 30; padding: 14px;
+      z-index: 40; padding: 14px;
     }
-    .overlay.hidden { display: none; }
+    .overlay.hidden { display: none !important; }
     .card {
+      position: relative; z-index: 2;
       width: 100%; max-width: 380px;
       background: #0f172a;
       border: 1px solid rgba(255,255,255,0.16);
@@ -115,17 +116,19 @@
     .subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
     .menu-grid { display: flex; flex-direction: column; gap: 8px; }
     .cta {
-      width: 100%; padding: 11px; border-radius: 12px; border: none;
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
       font-size: 13px; font-weight: 800; color: #fff; cursor: pointer;
       background: linear-gradient(135deg, #0284c7, #22d3ee);
+      touch-action: manipulation;
     }
     .cta.secondary { background: #1e293b; border: 1px solid rgba(255,255,255,0.15); }
     .cta.vip-cta { background: linear-gradient(135deg, #f59e0b, #ec4899); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .map-tab {
-      padding: 8px 6px; border-radius: 10px; font-size: 11px; font-weight: 800;
+      padding: 9px 6px; border-radius: 10px; font-size: 11px; font-weight: 800;
       background: #1e293b; border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; cursor: pointer;
+      touch-action: manipulation;
     }
     .map-tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
     .levels-grid {
@@ -133,8 +136,9 @@
       margin: 10px 0 12px;
     }
     .lvl-btn {
-      padding: 9px 0; border-radius: 10px; font-size: 12px; font-weight: 800;
+      padding: 10px 0; border-radius: 10px; font-size: 12px; font-weight: 800;
       background: #1e293b; border: 1px solid rgba(255,255,255,0.14); color: #fff; cursor: pointer;
+      touch-action: manipulation;
     }
     .lvl-btn.current { border-color: #fbbf24; background: rgba(251,191,36,0.2); }
     .lvl-btn.done { border-color: #22c55e; color: #86efac; }
@@ -143,6 +147,7 @@
     .skin-item {
       background: #1e293b; border: 1.5px solid rgba(255,255,255,0.14);
       border-radius: 12px; padding: 10px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+      touch-action: manipulation;
     }
     .skin-item.selected { border-color: #22d3ee; background: rgba(34,211,238,0.15); }
     .vip-list { text-align: left; font-size: 12px; color: #e2e8f0; margin: 10px 0 14px; padding-left: 16px; line-height: 1.6; }
@@ -159,17 +164,17 @@
     <div class="hud-box" style="text-align:right;">
       <div id="speedHud">0 км/ч</div>
       <div id="flipsHud" style="color:#fbbf24;">Флипы: 0</div>
-      <div id="trackHud" style="color:#22d3ee;font-size:10px;">Карта 1 • Ур. 1/10</div>
+      <div id="trackHud" style="color:#22d3ee;font-size:10px;">Парк • Ур. 1/10</div>
     </div>
   </div>
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
   <div class="top-actions">
-    <button class="btn" id="menuBtn">☰</button>
-    <button class="btn" id="restartBtn">↻</button>
-    <button class="btn slow" id="slowBtn">0.35x</button>
-    <button class="btn" id="recBtn">● Клип</button>
-    <button class="btn vip" id="vipOpenBtn">★ VIP</button>
+    <button class="btn" id="menuBtn" type="button">☰</button>
+    <button class="btn" id="restartBtn" type="button">↻</button>
+    <button class="btn slow" id="slowBtn" type="button">0.35x</button>
+    <button class="btn" id="recBtn" type="button">● Клип</button>
+    <button class="btn vip" id="vipOpenBtn" type="button">★ VIP</button>
   </div>
 
   <div class="trick-banner" id="trickBanner">DOUBLE BACKFLIP +350!</div>
@@ -187,25 +192,25 @@
     </div>
   </div>
 
-  <!-- Главное меню + выбор карты и 10 уровней -->
+  <!-- Главное меню -->
   <div class="overlay" id="menuOverlay">
     <div class="card">
       <div class="logo">ТрюКАЧ</div>
       <div class="subtitle" id="menuBest">Антиграв Вело-Триал • 3 карты по 10 уровней</div>
 
       <div class="row-3">
-        <button class="map-tab active" data-map="0">Парк</button>
-        <button class="map-tab" data-map="1">Трамплины</button>
-        <button class="map-tab" data-map="2">Хардкор 🔒</button>
+        <button class="map-tab active" data-map="0" type="button">Парк</button>
+        <button class="map-tab" data-map="1" type="button">Трамплины</button>
+        <button class="map-tab" data-map="2" type="button">Хардкор 🔒</button>
       </div>
 
       <div class="levels-grid" id="levelsGrid"></div>
 
       <div class="menu-grid">
-        <button class="cta" id="playBtn">▶ Старт выбранного уровня</button>
+        <button class="cta" id="playBtn" type="button">▶ Старт выбранного уровня</button>
         <div class="row-2">
-          <button class="cta secondary" id="garageOpenBtn">🚲 Вело-гараж</button>
-          <button class="cta vip-cta" id="vipMenuBtn">★ VIP 149₽</button>
+          <button class="cta secondary" id="garageOpenBtn" type="button">🚲 Вело-гараж</button>
+          <button class="cta vip-cta" id="vipMenuBtn" type="button">★ VIP 149₽</button>
         </div>
       </div>
     </div>
@@ -221,7 +226,7 @@
         <div class="skin-item" data-skin="cyber">⚡<br/>Cyber<br/><small>VIP</small></div>
         <div class="skin-item" data-skin="gold">👑<br/>Gold<br/><small>VIP</small></div>
       </div>
-      <button class="cta" id="garageCloseBtn">Готово</button>
+      <button class="cta" id="garageCloseBtn" type="button">Готово</button>
     </div>
   </div>
 
@@ -238,8 +243,8 @@
         <li><b>Без водяного знака</b> на клипах</li>
       </ul>
       <div class="menu-grid">
-        <button class="cta vip-cta" id="activateVipBtn">Активировать VIP (тест)</button>
-        <button class="cta secondary" id="vipCloseBtn">Закрыть</button>
+        <button class="cta vip-cta" id="activateVipBtn" type="button">Активировать VIP (тест)</button>
+        <button class="cta secondary" id="vipCloseBtn" type="button">Закрыть</button>
       </div>
     </div>
   </div>
@@ -250,21 +255,31 @@
       <h2 id="endTitle" style="margin:0 0 6px;">Уровень пройден!</h2>
       <div class="subtitle" id="endStats">Очки: 0 | Флипы: 0</div>
       <div class="menu-grid">
-        <button class="cta" id="nextLevelBtn">➡ Следующий уровень</button>
-        <button class="cta secondary" id="endRestartBtn">↻ Повторить</button>
-        <button class="cta secondary" id="endMenuBtn">К карте уровней</button>
+        <button class="cta" id="nextLevelBtn" type="button">➡ Следующий уровень</button>
+        <button class="cta secondary" id="endRestartBtn" type="button">↻ Повторить</button>
+        <button class="cta secondary" id="endMenuBtn" type="button">К карте уровней</button>
       </div>
     </div>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    if (tg) {
+      try { tg.ready(); tg.expand(); } catch (e) {}
+    }
+
+    function safeStorageGet(key, fallback) {
+      try { return localStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
 
     let audioCtx = null;
     function beep(freq, dur = 0.08, type = 'sine', vol = 0.07) {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         o.type = type; o.frequency.value = freq;
@@ -278,18 +293,18 @@
     const { Engine, Bodies, Composite, Constraint, Body, Events } = Matter;
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    let width = canvas.width = window.innerWidth || 390;
+    let height = canvas.height = window.innerHeight || 700;
 
     let isVip = false;
     let selectedSkin = 'street';
-    let currentMap = 0;   // 0: Парк, 1: Трамплины, 2: Хардкор
-    let currentLevel = 0; // 0..9 (внутри карты)
+    let currentMap = 0;
+    let currentLevel = 0;
     let slowMo = false;
     let gameState = 'menu';
 
-    let clearedSet = new Set(JSON.parse(localStorage.getItem('tryukach_cleared') || '[]'));
-    let bestScore = parseInt(localStorage.getItem('tryukach_best') || '0', 10);
+    let clearedSet = new Set(JSON.parse(safeStorageGet('tryukach_cleared', '[]')));
+    let bestScore = parseInt(safeStorageGet('tryukach_best', '0'), 10) || 0;
 
     let flips = 0, airFlipChain = 0, score = 0, coinsCollected = 0;
     let fuel = 100, wheelieTimer = 0, lastAngle = 0, accAngle = 0;
@@ -309,7 +324,6 @@
     };
 
     const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
-    // Заниженная гравитация для крутых трюков в воздухе
     engine.gravity.y = 0.54;
 
     let frameBody, rearWheel, frontWheel, headSensor;
@@ -327,6 +341,7 @@
       grid.innerHTML = '';
       for (let l = 0; l < 10; l++) {
         const btn = document.createElement('button');
+        btn.type = 'button';
         const unlocked = isLevelUnlocked(currentMap, l);
         const done = clearedSet.has(levelKey(currentMap, l));
         btn.className = 'lvl-btn' +
@@ -334,7 +349,7 @@
           (done ? ' done' : '') +
           (!unlocked ? ' locked' : '');
         btn.innerText = unlocked ? `${l + 1}` : '🔒';
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
           if (currentMap === 2 && !isVip) {
             document.getElementById('vipOverlay').classList.remove('hidden');
             return;
@@ -343,7 +358,7 @@
           currentLevel = l;
           renderLevelsGrid();
           startLevel();
-        };
+        });
         grid.appendChild(btn);
       }
       document.querySelectorAll('.map-tab').forEach(t => {
@@ -372,7 +387,6 @@
       }
     }
 
-    // Уникальный маршрут для каждого из 30 уровней (3 карты x 10 уровней)
     function buildTrack() {
       trackPoints = [];
       collectibles = [];
@@ -433,7 +447,7 @@
       }
     }
 
-    function startLevel() {
+    function initWorld(enterPlaying) {
       Composite.clear(engine.world, false);
       particles = [];
       buildTrack();
@@ -445,7 +459,6 @@
       const y = height * 0.54;
       const bikeGroup = Body.nextGroup(true);
 
-      // Лёгкая велосипедная рама + вилка-подвеска
       frameBody = Bodies.rectangle(x, y, 62, 12, {
         collisionFilter: { group: bikeGroup },
         density: 0.0032, friction: 0.4, frictionAir: 0.014, label: 'chassis'
@@ -472,8 +485,27 @@
       Composite.add(engine.world, [frameBody, rearWheel, frontWheel, headSensor, s1, s2, d1, d2, hJoint]);
 
       document.getElementById('trackHud').innerText = `${MAPS[currentMap].name} • Ур. ${currentLevel + 1}/10`;
-      gameState = 'playing';
+      if (enterPlaying) {
+        gameState = 'playing';
+        hideAllOverlays();
+      }
+    }
+
+    function startLevel() {
+      initWorld(true);
+    }
+
+    function hideAllOverlays() {
+      ['menuOverlay', 'garageOverlay', 'vipOverlay', 'endOverlay'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function showOverlay(id) {
       hideAllOverlays();
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
     }
 
     function finishRun(isWin, title) {
@@ -482,20 +514,20 @@
 
       if (isWin) {
         clearedSet.add(levelKey(currentMap, currentLevel));
-        localStorage.setItem('tryukach_cleared', JSON.stringify([...clearedSet]));
+        safeStorageSet('tryukach_cleared', JSON.stringify([...clearedSet]));
         score += 250 + (currentLevel + 1) * 25;
       }
       if (score > bestScore) {
         bestScore = score;
-        localStorage.setItem('tryukach_best', String(bestScore));
+        safeStorageSet('tryukach_best', String(bestScore));
       }
 
       document.getElementById('menuBest').innerText = `Рекорд: ${bestScore} • Пройдено: ${clearedSet.size}/30`;
       document.getElementById('endTitle').innerText = title;
       document.getElementById('endStats').innerText = `Очки: ${score} | 🪙 ${coinsCollected} | Флипы: ${flips}`;
       document.getElementById('nextLevelBtn').style.display = isWin ? 'block' : 'none';
-      document.getElementById('endOverlay').classList.remove('hidden');
       renderLevelsGrid();
+      showOverlay('endOverlay');
     }
 
     Events.on(engine, 'collisionStart', (e) => {
@@ -531,7 +563,7 @@
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = true;
       if (e.code === 'KeyQ' || e.code === 'ArrowUp') input.left = true;
       if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = true;
-      if (e.code === 'KeyR') startLevel();
+      if (e.code === 'KeyR' && gameState === 'playing') startLevel();
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = false;
@@ -540,7 +572,6 @@
       if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = false;
     });
 
-    // Запись клипа TikTok
     let recorder = null, chunks = [], isRecording = false;
     const recBtn = document.getElementById('recBtn');
     recBtn.addEventListener('click', () => {
@@ -564,61 +595,61 @@
       }
     });
 
-    function hideAllOverlays() {
-      ['menuOverlay', 'garageOverlay', 'vipOverlay', 'endOverlay'].forEach(id =>
-        document.getElementById(id).classList.add('hidden')
-      );
-    }
+    // Навешиваем кнопки меню
     document.querySelectorAll('.map-tab').forEach(tab => {
-      tab.onclick = () => {
+      tab.addEventListener('click', () => {
         const m = parseInt(tab.dataset.map, 10);
-        if (m === 2 && !isVip) { document.getElementById('vipOverlay').classList.remove('hidden'); return; }
+        if (m === 2 && !isVip) { showOverlay('vipOverlay'); return; }
         currentMap = m; currentLevel = 0; renderLevelsGrid();
-      };
+      });
     });
-    document.getElementById('playBtn').onclick = () => startLevel();
-    document.getElementById('nextLevelBtn').onclick = () => {
+    document.getElementById('playBtn').addEventListener('click', () => startLevel());
+    document.getElementById('nextLevelBtn').addEventListener('click', () => {
       if (currentLevel < 9) {
         currentLevel += 1;
       } else if (currentMap < 2) {
-        if (currentMap === 1 && !isVip) {
-          document.getElementById('menuOverlay').classList.remove('hidden');
-          document.getElementById('vipOverlay').classList.remove('hidden');
-          return;
-        }
+        if (currentMap === 1 && !isVip) { showOverlay('vipOverlay'); return; }
         currentMap += 1; currentLevel = 0;
       } else {
         currentMap = 0; currentLevel = 0;
       }
       startLevel();
-    };
-    document.getElementById('menuBtn').onclick = () => { renderLevelsGrid(); document.getElementById('menuOverlay').classList.remove('hidden'); };
-    document.getElementById('restartBtn').onclick = () => startLevel();
-    document.getElementById('endRestartBtn').onclick = () => startLevel();
-    document.getElementById('endMenuBtn').onclick = () => { hideAllOverlays(); renderLevelsGrid(); document.getElementById('menuOverlay').classList.remove('hidden'); };
-    document.getElementById('garageOpenBtn').onclick = () => document.getElementById('garageOverlay').classList.remove('hidden');
-    document.getElementById('garageCloseBtn').onclick = () => document.getElementById('garageOverlay').classList.add('hidden');
-    document.getElementById('vipOpenBtn').onclick = () => document.getElementById('vipOverlay').classList.remove('hidden');
-    document.getElementById('vipMenuBtn').onclick = () => document.getElementById('vipOverlay').classList.remove('hidden');
-    document.getElementById('vipCloseBtn').onclick = () => document.getElementById('vipOverlay').classList.add('hidden');
-    document.getElementById('activateVipBtn').onclick = () => {
-      isVip = true; selectedSkin = 'cyber';
-      document.getElementById('vipOverlay').classList.add('hidden');
+    });
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      gameState = 'menu';
       renderLevelsGrid();
+      showOverlay('menuOverlay');
+    });
+    document.getElementById('restartBtn').addEventListener('click', () => startLevel());
+    document.getElementById('endRestartBtn').addEventListener('click', () => startLevel());
+    document.getElementById('endMenuBtn').addEventListener('click', () => {
+      gameState = 'menu';
+      renderLevelsGrid();
+      showOverlay('menuOverlay');
+    });
+    document.getElementById('garageOpenBtn').addEventListener('click', () => showOverlay('garageOverlay'));
+    document.getElementById('garageCloseBtn').addEventListener('click', () => showOverlay('menuOverlay'));
+    document.getElementById('vipOpenBtn').addEventListener('click', () => showOverlay('vipOverlay'));
+    document.getElementById('vipMenuBtn').addEventListener('click', () => showOverlay('vipOverlay'));
+    document.getElementById('vipCloseBtn').addEventListener('click', () => showOverlay('menuOverlay'));
+    document.getElementById('activateVipBtn').addEventListener('click', () => {
+      isVip = true; selectedSkin = 'cyber';
+      renderLevelsGrid();
+      showOverlay('menuOverlay');
       showTrick('★ VIP АКТИВЕН — 30 УРОВНЕЙ!');
-    };
-    document.getElementById('slowBtn').onclick = (e) => {
-      if (!isVip) { document.getElementById('vipOverlay').classList.remove('hidden'); return; }
+    });
+    document.getElementById('slowBtn').addEventListener('click', (e) => {
+      if (!isVip) { showOverlay('vipOverlay'); return; }
       slowMo = !slowMo; e.target.classList.toggle('active', slowMo);
-    };
+    });
     document.querySelectorAll('.skin-item').forEach(el => {
-      el.onclick = () => {
+      el.addEventListener('click', () => {
         const s = el.dataset.skin;
-        if (s !== 'street' && !isVip) { document.getElementById('vipOverlay').classList.remove('hidden'); return; }
+        if (s !== 'street' && !isVip) { showOverlay('vipOverlay'); return; }
         selectedSkin = s;
         document.querySelectorAll('.skin-item').forEach(x => x.classList.remove('selected'));
         el.classList.add('selected');
-      };
+      });
     });
 
     Events.on(engine, 'beforeUpdate', () => {
@@ -636,7 +667,6 @@
         Body.setAngularVelocity(frontWheel, Math.max(-0.32, frontWheel.angularVelocity - 0.022));
       }
 
-      // Плавный антиграв-спин в воздухе
       const spinPower = isVip ? 0.017 : 0.013;
       if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.18, frameBody.angularVelocity - spinPower));
       if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.18, frameBody.angularVelocity + spinPower));
@@ -678,11 +708,9 @@
         spawnParticles(frameBody.position.x, frameBody.position.y, '#22d3ee', 14, 3.4);
       }
 
-      // Сброс комбо при касании земли колёсами
       const nearGround = trackPoints.some(p => Math.abs(p.x - rearWheel.position.x) < 90 && Math.abs(p.y - (rearWheel.position.y + 18)) < 20);
       if (nearGround) airFlipChain = 0;
 
-      // Вилли на велосипеде
       if (frameBody.angle < -0.3 && frameBody.angle > -1.05 && Math.abs(frameBody.velocity.x) > 1.6) {
         wheelieTimer += 1;
         if (wheelieTimer === 40) { score += 70; wheelieTimer = 0; showTrick('WHEELIE +70!'); }
@@ -708,12 +736,12 @@
     });
 
     function drawBike(skin) {
+      if (!frameBody || !rearWheel || !frontWheel) return;
       const rx = rearWheel.position.x, ry = rearWheel.position.y;
       const fx = frontWheel.position.x, fy = frontWheel.position.y;
       const cx = frameBody.position.x, cy = frameBody.position.y;
       const ang = frameBody.angle;
 
-      // Спицы и колёса велосипеда
       for (const w of [rearWheel, frontWheel]) {
         ctx.save();
         ctx.translate(w.position.x, w.position.y);
@@ -730,7 +758,6 @@
         ctx.restore();
       }
 
-      // Лёгкая трубчатая рама велосипеда + вилка
       ctx.save();
       ctx.strokeStyle = skin.frame; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const pRear = { x: rx, y: ry };
@@ -746,12 +773,10 @@
       ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(pFront.x, pFront.y);
       ctx.stroke();
 
-      // Седло и руль
       ctx.strokeStyle = skin.accent; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(pSeat.x - 8, pSeat.y - 2); ctx.lineTo(pSeat.x + 6, pSeat.y - 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(pHead.x - 3, pHead.y - 8); ctx.lineTo(pHead.x + 6, pHead.y - 4); ctx.stroke();
 
-      // Райдер на велосипеде
       const lean = input.left ? -5 : (input.right ? 5 : 0);
       ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(pSeat.x, pSeat.y - 2); ctx.lineTo(pBB.x, pBB.y); ctx.stroke();
@@ -766,16 +791,18 @@
 
     document.getElementById('menuBest').innerText = `Рекорд: ${bestScore} • Пройдено: ${clearedSet.size}/30`;
     renderLevelsGrid();
-    startLevel();
+    initWorld(false);
     gameState = 'menu';
-    document.getElementById('menuOverlay').classList.remove('hidden');
+    showOverlay('menuOverlay');
 
     function loop() {
       const timeScale = slowMo ? 0.35 : 1;
-      Engine.update(engine, (1000 / 60) * timeScale);
+      if (gameState === 'playing') {
+        Engine.update(engine, (1000 / 60) * timeScale);
+      }
 
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = canvas.width = window.innerWidth || 390;
+      height = canvas.height = window.innerHeight || 700;
 
       const mapCfg = MAPS[currentMap];
       const bg = ctx.createLinearGradient(0, 0, 0, height);
@@ -786,5 +813,77 @@
       const shakeY = shakePower > 0.2 ? (Math.random() - 0.5) * shakePower : 0;
       shakePower *= 0.88;
 
-      const camX = frameBody.position.x - width * 0.3 + shakeX;
-      const camY =
+      const bx = frameBody ? frameBody.position.x : startX;
+      const by = frameBody ? frameBody.position.y : height * 0.54;
+      const camX = bx - width * 0.3 + shakeX;
+      const camY = by - height * 0.56 + shakeY;
+
+      ctx.fillStyle = 'rgba(255,255,255,0.04)';
+      for (let i = -2; i < 18; i++) {
+        const pX = ((i * 115) - (camX * 0.12) % 2000 + 2000) % 2000 - 200;
+        const bh = 80 + (i * 41 % 130);
+        ctx.fillRect(pX, height - bh - 35, 72, bh + 35);
+      }
+
+      ctx.save();
+      ctx.translate(-camX, -camY);
+
+      if (trackPoints.length) {
+        ctx.beginPath();
+        ctx.moveTo(trackPoints[0].x, trackPoints[0].y);
+        for (const p of trackPoints) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(trackPoints[trackPoints.length - 1].x, trackPoints[trackPoints.length - 1].y + 950);
+        ctx.lineTo(trackPoints[0].x, trackPoints[0].y + 950);
+        ctx.closePath();
+        ctx.fillStyle = '#0b1220'; ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(trackPoints[0].x, trackPoints[0].y);
+        for (const p of trackPoints) ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = isVip ? SKINS[selectedSkin].trail : mapCfg.color;
+        ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
+
+      for (const c of collectibles) {
+        if (c.taken) continue;
+        if (c.type === 'coin') {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath(); ctx.roundRect(c.x - 10, c.y - 11, 20, 22, 4); ctx.fill();
+          ctx.fillStyle = '#052e16'; ctx.font = 'bold 10px system-ui';
+          ctx.fillText('⚡', c.x - 6, c.y + 4);
+        }
+      }
+
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(finishX, height * 0.08, 6, height);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui';
+      ctx.fillText(`ФИНИШ ${currentLevel + 1}`, finishX + 10, height * 0.44);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.03;
+        if (pt.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.globalAlpha = pt.life; ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      drawBike(SKINS[selectedSkin]);
+      ctx.restore();
+
+      if (!isVip) {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText('ТрюКАЧ • @bot', 12, height - 96);
+      }
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
