@@ -16,141 +16,110 @@
     }
     canvas { display: block; width: 100%; height: 100%; }
 
-    /* Анимация входа */
+    /* Splash */
     .splash {
       position: fixed; inset: 0; z-index: 60;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #162b4d 0%, #070b14 70%);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      background: radial-gradient(circle at 50% 35%, #162b4d 0%, #070b14 72%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    .splash.fade-out { opacity: 0; transform: scale(1.06); pointer-events: none; }
-    .splash-glow {
-      position: absolute; width: 280px; height: 280px; border-radius: 50%;
-      background: conic-gradient(from 0deg, #22d3ee, #f59e0b, #ec4899, #22d3ee);
-      filter: blur(56px); opacity: 0.45; animation: spinGlow 6s linear infinite;
-    }
-    @keyframes spinGlow { to { transform: rotate(360deg); } }
+    .splash.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
     .splash-title {
-      position: relative; z-index: 2;
       font-size: 46px; font-weight: 950; letter-spacing: 1px;
       background: linear-gradient(135deg, #22d3ee, #fbbf24, #ec4899);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      animation: popIn 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both;
     }
-    .splash-sub {
-      position: relative; z-index: 2; margin-top: 6px;
-      font-size: 13px; color: #cbd5e1; opacity: 0;
-      animation: fadeUp 0.6s ease 0.25s forwards;
-    }
+    .splash-sub { margin-top: 6px; font-size: 13px; color: #cbd5e1; }
     .splash-btn {
-      position: relative; z-index: 2; margin-top: 26px;
-      padding: 13px 30px; border-radius: 999px; border: none;
+      margin-top: 22px; padding: 13px 32px; border-radius: 999px; border: none;
       font-size: 15px; font-weight: 900; color: #06101d; cursor: pointer;
       background: linear-gradient(135deg, #22d3ee, #fbbf24);
-      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
-      animation: fadeUp 0.6s ease 0.45s forwards; opacity: 0;
     }
-    @keyframes popIn { from { transform: scale(0.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes fadeUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
+    /* HUD */
     .hud {
       position: fixed; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; z-index: 10; pointer-events: none;
+      gap: 8px; z-index: 15; pointer-events: none;
     }
     .hud-box {
-      background: rgba(11, 17, 32, 0.88);
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 7px 11px; border-radius: 12px;
-      font-size: 12px; font-weight: 700; line-height: 1.35;
+      background: rgba(10, 16, 30, 0.88); border: 1px solid rgba(255,255,255,0.15);
+      padding: 7px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 1.35;
     }
     .hud-score { color: #38bdf8; font-size: 13px; }
     .hud-coins { color: #fbbf24; font-size: 12px; }
-    .fuel-wrap {
-      margin-top: 4px; width: 96px; height: 7px;
-      background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden;
-    }
+    .fuel-wrap { margin-top: 4px; width: 104px; height: 7px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
     .fuel-bar { height: 100%; width: 100%; background: #22c55e; transition: width 0.1s; }
 
     .progress-wrap {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-      width: 30%; max-width: 170px; height: 7px;
-      background: rgba(255,255,255,0.15); border-radius: 99px;
-      overflow: hidden; z-index: 10; pointer-events: none;
+      width: 30%; max-width: 170px; height: 7px; background: rgba(255,255,255,0.15);
+      border-radius: 99px; overflow: hidden; z-index: 15; pointer-events: none;
     }
-    .progress-bar {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #22d3ee, #f59e0b);
-      border-radius: 99px;
-    }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #f59e0b); }
 
     .top-actions {
       position: fixed; top: 68px; right: 10px;
-      display: flex; gap: 6px; z-index: 20;
+      display: flex; gap: 6px; z-index: 25; flex-wrap: wrap; max-width: 220px; justify-content: flex-end;
     }
     .btn {
-      background: rgba(30, 41, 59, 0.95);
-      color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px; padding: 7px 10px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      background: rgba(30, 41, 59, 0.95); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 11px; padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
+    .btn.off { opacity: 0.48; }
     .btn.rec { background: #dc2626; border-color: #f87171; }
     .btn.slow.active { background: #0284c7; border-color: #38bdf8; }
     .btn.vip { background: linear-gradient(135deg, #f59e0b, #ec4899); border: none; }
 
     .trick-banner {
-      position: fixed; top: 108px; left: 50%; transform: translateX(-50%);
-      font-size: 20px; font-weight: 900; color: #fbbf24;
-      text-shadow: 0 3px 12px rgba(245,158,11,0.6);
-      pointer-events: none; z-index: 25; opacity: 0; transition: opacity 0.2s, transform 0.2s;
-      white-space: nowrap;
+      position: fixed; top: 118px; left: 50%; transform: translateX(-50%);
+      font-size: 20px; font-weight: 950; color: #fbbf24; text-shadow: 0 3px 14px rgba(245,158,11,0.7);
+      pointer-events: none; z-index: 25; opacity: 0; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
     }
-    .trick-banner.show { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    .trick-banner.show { opacity: 1; transform: translateX(-50%) scale(1.07); }
 
+    /* Эргономичные кнопки управления */
     .touch-pads {
-      position: fixed; bottom: 16px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      z-index: 15; pointer-events: none;
+      position: fixed; bottom: 18px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end; z-index: 20; pointer-events: none;
     }
-    .pad-group { display: flex; gap: 10px; pointer-events: auto; }
+    .pad-group { display: flex; gap: 12px; pointer-events: auto; }
     .pad {
-      width: 66px; height: 66px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1.5px solid rgba(255,255,255,0.24);
-      color: #fff; font-size: 16px; font-weight: 800;
+      width: 78px; height: 78px; border-radius: 24px;
+      background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.95));
+      border: 2px solid rgba(255,255,255,0.24);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      color: #fff; font-size: 20px; font-weight: 900;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       touch-action: none;
     }
-    .pad span { font-size: 9px; opacity: 0.78; margin-top: 2px; font-weight: 600; }
-    .pad.active { background: #2563eb; border-color: #93c5fd; transform: scale(0.94); }
-    .pad.gas.active { background: #059669; border-color: #6ee7b7; }
-    .pad.brake.active { background: #dc2626; border-color: #fca5a5; }
+    .pad span { font-size: 10px; opacity: 0.85; margin-top: 2px; letter-spacing: 0.4px; }
+    .pad.active { transform: translateY(2px) scale(0.96); border-color: #38bdf8; }
+    .pad.gas { border-color: rgba(34,197,94,0.6); }
+    .pad.gas.active { background: linear-gradient(180deg, #10b981, #047857); }
+    .pad.brake { border-color: rgba(239,68,68,0.6); }
+    .pad.brake.active { background: linear-gradient(180deg, #ef4444, #b91c1c); }
 
+    /* Оверлеи и магазин */
     .overlay {
-      position: fixed; inset: 0;
-      background: rgba(5, 8, 17, 0.82);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 40; padding: 14px;
+      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.86);
+      display: flex; align-items: center; justify-content: center; z-index: 45; padding: 12px;
     }
     .overlay.hidden { display: none !important; }
     .card {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 380px;
-      background: #0f172a;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 20px; padding: 18px; text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+      width: 100%; max-width: 410px; max-height: 90vh; overflow-y: auto;
+      background: #0f172a; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px; padding: 18px; text-align: center;
     }
     .logo {
-      font-size: 30px; font-weight: 900; margin: 0 0 2px;
+      font-size: 30px; font-weight: 950; margin: 0 0 2px;
       background: linear-gradient(135deg, #22d3ee, #fbbf24, #ec4899);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
     .menu-grid { display: flex; flex-direction: column; gap: 8px; }
     .cta {
-      width: 100%; padding: 12px; border-radius: 12px; border: none;
-      font-size: 13px; font-weight: 800; color: #fff; cursor: pointer;
+      width: 100%; padding: 12px; border-radius: 13px; border: none; font-size: 13px; font-weight: 850; color: #fff; cursor: pointer;
       background: linear-gradient(135deg, #0284c7, #22d3ee);
     }
     .cta.secondary { background: #1e293b; border: 1px solid rgba(255,255,255,0.16); }
@@ -158,7 +127,7 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .map-tab {
-      padding: 9px 6px; border-radius: 10px; font-size: 11px; font-weight: 800;
+      padding: 9px 6px; border-radius: 11px; font-size: 11px; font-weight: 800;
       background: #1e293b; border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; cursor: pointer;
     }
     .map-tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
@@ -170,22 +139,35 @@
     .lvl-btn.current { border-color: #fbbf24; background: rgba(251,191,36,0.22); }
     .lvl-btn.done { border-color: #22c55e; color: #86efac; }
     .lvl-btn.locked { opacity: 0.45; }
-    .skin-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .skin-item {
-      background: #1e293b; border: 1.5px solid rgba(255,255,255,0.15);
-      border-radius: 12px; padding: 10px 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+
+    .shop-section { text-align: left; margin-bottom: 12px; }
+    .shop-title { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .shop-item {
+      background: #1e293b; border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 8px 6px; font-size: 11px; font-weight: 700; text-align: center; cursor: pointer;
     }
-    .skin-item.selected { border-color: #22d3ee; background: rgba(34,211,238,0.16); }
-    .vip-list { text-align: left; font-size: 12px; color: #e2e8f0; margin: 10px 0 14px; padding-left: 16px; line-height: 1.6; }
+    .shop-item.active { border-color: #22c55e; background: rgba(34,197,94,0.16); }
+    .shop-price { display: block; margin-top: 3px; font-size: 10px; color: #fbbf24; }
+    .swatch-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .swatch {
+      width: 30px; height: 30px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px #22d3ee; }
+
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #1e293b; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; font-size: 13px; font-weight: 700;
+    }
+    .vip-list { text-align: left; font-size: 12px; color: #e2e8f0; margin: 10px 0 14px; padding-left: 16px; line-height: 1.65; }
   </style>
 </head>
 <body>
 
-  <!-- Анимация входа -->
   <div class="splash" id="splashScreen">
-    <div class="splash-glow"></div>
     <div class="splash-title">ТрюКАЧ</div>
-    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • Клипы для TikTok</div>
+    <div class="splash-sub">Антиграв Вело-Триал • 30 длинных трасс • Магазин</div>
     <button class="splash-btn" id="splashEnterBtn" type="button">Войти в игру</button>
   </div>
 
@@ -204,7 +186,7 @@
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
   <div class="top-actions">
-    <button class="btn" id="soundBtn" type="button">🔊</button>
+    <button class="btn" id="settingsOpenBtn" type="button">⚙</button>
     <button class="btn" id="menuBtn" type="button">☰</button>
     <button class="btn" id="restartBtn" type="button">↻</button>
     <button class="btn slow" id="slowBtn" type="button">0.35x</button>
@@ -212,7 +194,7 @@
     <button class="btn vip" id="vipOpenBtn" type="button">★ VIP</button>
   </div>
 
-  <div class="trick-banner" id="trickBanner">DOUBLE BACKFLIP +350!</div>
+  <div class="trick-banner" id="trickBanner">DOUBLE BACKFLIP +400!</div>
   <canvas id="gameCanvas"></canvas>
 
   <div class="touch-pads">
@@ -222,15 +204,15 @@
     </div>
     <div class="pad-group">
       <div class="pad brake" id="brakeBtn">STOP<span>ТОРМОЗ</span></div>
-      <div class="pad gas" id="gasBtn">PEDAL<span>ГАЗ</span></div>
+      <div class="pad gas" id="gasBtn">GAS<span>ГАЗ</span></div>
     </div>
   </div>
 
-  <!-- Главное меню -->
+  <!-- Меню -->
   <div class="overlay hidden" id="menuOverlay">
     <div class="card">
       <div class="logo">ТрюКАЧ</div>
-      <div class="subtitle" id="menuBest">Рекорд: 0 • Пройдено: 0/30</div>
+      <div class="subtitle" id="menuBest">🪙 0 • Рекорд: 0 • Пройдено: 0/30</div>
       <div class="row-3">
         <button class="map-tab active" data-map="0" type="button">Парк</button>
         <button class="map-tab" data-map="1" type="button">Трамплины</button>
@@ -238,26 +220,60 @@
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
       <div class="menu-grid">
-        <button class="cta" id="playBtn" type="button">▶ Старт выбранного уровня</button>
+        <button class="cta" id="playBtn" type="button">▶ Старт уровня</button>
         <div class="row-2">
-          <button class="cta secondary" id="garageOpenBtn" type="button">🚲 Вело-гараж</button>
-          <button class="cta vip-cta" id="vipMenuBtn" type="button">★ VIP 149₽</button>
+          <button class="cta secondary" id="shopOpenBtn" type="button">🛒 Магазин</button>
+          <button class="cta secondary" id="settingsMenuBtn" type="button">⚙ Аудио</button>
         </div>
+        <button class="cta vip-cta" id="vipMenuBtn" type="button">★ VIP 149₽ — x2 очки и бонусы</button>
       </div>
     </div>
   </div>
 
-  <!-- Гараж -->
-  <div class="overlay hidden" id="garageOverlay">
+  <!-- Магазин велосипеда и райдера -->
+  <div class="overlay hidden" id="shopOverlay">
     <div class="card">
-      <h3 style="margin:0 0 4px;">Вело-гараж</h3>
-      <div class="subtitle">Выберите раму и антиграв-след</div>
-      <div class="skin-row">
-        <div class="skin-item selected" data-skin="street">🚲<br/>Street<br/><small>Бесплатно</small></div>
-        <div class="skin-item" data-skin="cyber">⚡<br/>Cyber<br/><small>VIP</small></div>
-        <div class="skin-item" data-skin="gold">👑<br/>Gold<br/><small>VIP</small></div>
+      <h3 style="margin:0 0 2px;">Магазин тюнинга</h3>
+      <div class="subtitle" id="shopBalance">Баланс: 🪙 0</div>
+
+      <div class="shop-section">
+        <div class="shop-title">Размер колёс</div>
+        <div class="shop-grid" id="wheelShop"></div>
       </div>
-      <button class="cta" id="garageCloseBtn" type="button">Готово</button>
+
+      <div class="shop-section">
+        <div class="shop-title">Дизайн рамы</div>
+        <div class="shop-grid" id="frameShop"></div>
+      </div>
+
+      <div class="shop-section">
+        <div class="shop-title">Одежда райдера</div>
+        <div class="shop-grid" id="outfitShop"></div>
+      </div>
+
+      <div class="shop-section">
+        <div class="shop-title">Цвет экипировки и рамы</div>
+        <div class="swatch-row" id="colorSwatches"></div>
+      </div>
+
+      <button class="cta" id="shopCloseBtn" type="button">Готово</button>
+    </div>
+  </div>
+
+  <!-- Аудио -->
+  <div class="overlay hidden" id="settingsOverlay">
+    <div class="card">
+      <h3 style="margin:0 0 4px;">Настройки аудио</h3>
+      <div class="subtitle">Вирусная мелодия без раздражающего треска педали</div>
+      <div class="setting-row">
+        <span>🎵 Вирусная музыка</span>
+        <button class="btn" id="musicToggleBtn" type="button">ВКЛ</button>
+      </div>
+      <div class="setting-row">
+        <span>🔊 Звуки трюков</span>
+        <button class="btn" id="sfxToggleBtn" type="button">ВКЛ</button>
+      </div>
+      <button class="cta" id="settingsCloseBtn" type="button">Готово</button>
     </div>
   </div>
 
@@ -265,12 +281,11 @@
   <div class="overlay hidden" id="vipOverlay">
     <div class="card">
       <div class="logo" style="font-size:26px;">ТрюКАЧ VIP</div>
-      <div class="subtitle">149 ₽ / мес — все 30 уровней и антиграв-фишки</div>
+      <div class="subtitle">149 ₽ / мес</div>
       <ul class="vip-list">
+        <li><b>x2 очки и монеты</b> за каждый заезд</li>
         <li><b>Карта «Хардкор»</b> (уровни 21–30)</li>
-        <li><b>Велосипеды Cyber и Gold</b> + неоновый след</li>
-        <li><b>Слоу-мо 0.35x</b> для роликов в TikTok</li>
-        <li><b>Усиленный антиграв-спин</b> для тройных флипов</li>
+        <li><b>Слоу-мо 0.35x</b> и турбо-разгон</li>
         <li><b>Без водяного знака</b> на клипах</li>
       </ul>
       <div class="menu-grid">
@@ -280,7 +295,7 @@
     </div>
   </div>
 
-  <!-- Финиш / Крушение -->
+  <!-- Финиш / Падение -->
   <div class="overlay hidden" id="endOverlay">
     <div class="card">
       <h2 id="endTitle" style="margin:0 0 6px;">Уровень пройден!</h2>
@@ -300,37 +315,47 @@
     function safeGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-    // Звуковой движок
-    let audioCtx = null, soundEnabled = true, lastTick = 0;
+    // Аудио: вирусная мелодия без кликов на педаль
+    let audioCtx = null, sfxEnabled = true, musicEnabled = true, musicTimer = null, musicStep = 0;
     function unlockAudio() {
-      if (!soundEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (musicEnabled && !musicTimer) startMusicLoop();
       } catch (e) {}
     }
-    function playTone(freq, dur = 0.08, type = 'sine', vol = 0.08, slideTo = null) {
-      if (!soundEnabled) return;
+    function playTone(freq, dur = 0.1, type = 'triangle', vol = 0.08, slideTo = null) {
+      if (!sfxEnabled) return;
       try {
         unlockAudio();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.setValueAtTime(freq, now);
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, now);
         if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-        g.gain.setValueAtTime(vol, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(now); o.stop(now + dur);
+        g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur);
       } catch (e) {}
     }
-    function playPedalTick() {
-      const now = performance.now();
-      if (now - lastTick < 95) return;
-      lastTick = now;
-      playTone(190 + Math.random() * 55, 0.035, 'triangle', 0.035);
+    const melody = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
+    const bass   = [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 146.83, 146.83];
+    function startMusicLoop() {
+      if (musicTimer) return;
+      musicTimer = setInterval(() => {
+        if (!musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const i = musicStep % 8;
+        const mo = audioCtx.createOscillator(), mg = audioCtx.createGain();
+        mo.type = 'triangle'; mo.frequency.setValueAtTime(melody[i], now);
+        mg.gain.setValueAtTime(0.032, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        mo.connect(mg); mg.connect(audioCtx.destination); mo.start(now); mo.stop(now + 0.16);
+
+        const bo = audioCtx.createOscillator(), bg = audioCtx.createGain();
+        bo.type = 'sine'; bo.frequency.setValueAtTime(bass[i], now);
+        bg.gain.setValueAtTime(0.04, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        bo.connect(bg); bg.connect(audioCtx.destination); bo.start(now); bo.stop(now + 0.19);
+        musicStep++;
+      }, 190);
     }
 
     const { Engine, Bodies, Composite, Constraint, Body, Events } = Matter;
@@ -339,42 +364,103 @@
     let width = canvas.width = window.innerWidth || 390;
     let height = canvas.height = window.innerHeight || 700;
 
-    let isVip = false, selectedSkin = 'street', currentMap = 0, currentLevel = 0;
-    let slowMo = false, gameState = 'menu';
+    // Магазин и прогресс
+    const WHEEL_OPTS = [
+      { id: '26', name: '26" Trail', radius: 17, price: 0 },
+      { id: '27', name: '27.5" Pro', radius: 20, price: 180 },
+      { id: '29', name: '29" Monster', radius: 23, price: 350 }
+    ];
+    const FRAME_OPTS = [
+      { id: 'classic', name: 'Классика', style: 'classic', price: 0 },
+      { id: 'aero',    name: 'Аэро-Трубы', style: 'aero', price: 220 },
+      { id: 'cyber',   name: 'Неон-Рама', style: 'cyber', price: 420 }
+    ];
+    const OUTFIT_OPTS = [
+      { id: 'hoodie', name: 'Худи', style: 'hoodie', price: 0 },
+      { id: 'jersey', name: 'Джерси', style: 'jersey', price: 160 },
+      { id: 'jacket', name: 'Куртка', style: 'jacket', price: 320 }
+    ];
+    const COLORS = ['#22d3ee', '#f97316', '#ec4899', '#eab308', '#a855f7', '#22c55e'];
 
+    let wallet = parseInt(safeGet('tryukach_wallet', '120'), 10) || 120;
+    let owned = new Set(JSON.parse(safeGet('tryukach_owned', '["26","classic","hoodie"]')));
+    let equipped = JSON.parse(safeGet('tryukach_eq', '{"wheel":"26","frame":"classic","outfit":"hoodie","color":"#22d3ee"}'));
+
+    let isVip = false, currentMap = 0, currentLevel = 0, slowMo = false, gameState = 'menu';
     let clearedSet = new Set(JSON.parse(safeGet('tryukach_cleared', '[]')));
     let bestScore = parseInt(safeGet('tryukach_best', '0'), 10) || 0;
 
     let flips = 0, airFlipChain = 0, score = 0, coinsCollected = 0;
-    let fuel = 100, wheelieTimer = 0, lastAngle = 0, accAngle = 0;
-    let startX = 160, finishX = 4800, shakePower = 0;
-    let particles = [], collectibles = [], trickTimeout = null;
+    let fuel = 100, wheelieTimer = 0, lastAngle = 0, accAngle = 0, riderLean = 0;
+    let startX = 160, finishX = 12000, shakePower = 0;
+    let particles = [], collectibles = [], ramps = [], trickTimeout = null;
 
     const MAPS = [
-      { name: 'Парк',      baseAmp: 46, rampBase: 62,  lenBase: 32, color: '#22d3ee', skyTop: '#070d1c', skyBot: '#132238' },
-      { name: 'Трамплины', baseAmp: 74, rampBase: 105, lenBase: 36, color: '#fbbf24', skyTop: '#120b24', skyBot: '#291642' },
-      { name: 'Хардкор',   baseAmp: 98, rampBase: 138, lenBase: 40, color: '#f472b6', skyTop: '#1f0814', skyBot: '#3b1024' }
+      { name: 'Парк',      baseAmp: 46, rampBase: 76,  lenBase: 92,  color: '#22d3ee', skyTop: '#070d1c', skyBot: '#132238' },
+      { name: 'Трамплины', baseAmp: 78, rampBase: 122, lenBase: 108, color: '#fbbf24', skyTop: '#120b24', skyBot: '#291642' },
+      { name: 'Хардкор',   baseAmp: 105, rampBase: 158, lenBase: 126, color: '#f472b6', skyTop: '#1f0814', skyBot: '#3b1024' }
     ];
-    const SKINS = {
-      street: { frame: '#22d3ee', accent: '#f8fafc', rim: '#cbd5e1', helmet: '#fbbf24', trail: '#22d3ee' },
-      cyber:  { frame: '#e879f9', accent: '#22d3ee', rim: '#f472b6', helmet: '#38bdf8', trail: '#e879f9' },
-      gold:   { frame: '#f59e0b', accent: '#fef08a', rim: '#fbbf24', helmet: '#ffffff', trail: '#fbbf24' }
-    };
 
     const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
-    engine.gravity.y = 0.54;
+    // Ослабленная гравитация для сальто вперёд/назад
+    engine.gravity.y = 0.30;
 
-    let frameBody, rearWheel, frontWheel, headSensor, trackPoints = [];
+    let frameBody, rearWheel, frontWheel, headSensor, trackPoints = [], trackSurfaces = [];
+
+    function saveShop() {
+      safeSet('tryukach_wallet', String(wallet));
+      safeSet('tryukach_owned', JSON.stringify([...owned]));
+      safeSet('tryukach_eq', JSON.stringify(equipped));
+    }
+
+    function renderShopSection(containerId, items, key) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      for (const it of items) {
+        const isOwned = owned.has(it.id);
+        const isEq = equipped[key] === it.id;
+        const el = document.createElement('div');
+        el.className = 'shop-item' + (isEq ? ' active' : '');
+        el.innerHTML = `${it.name}<span class="shop-price">${isEq ? 'Надето' : (isOwned ? 'Надеть' : `🪙 ${it.price}`)}</span>`;
+        el.onclick = () => {
+          unlockAudio();
+          if (isOwned) {
+            equipped[key] = it.id;
+            saveShop(); renderShop(); initWorld(false);
+          } else if (wallet >= it.price) {
+            wallet -= it.price; owned.add(it.id); equipped[key] = it.id;
+            playTone(700, 0.14, 'triangle', 0.09, 1050);
+            saveShop(); renderShop(); initWorld(false);
+          } else {
+            playTone(180, 0.12, 'sawtooth', 0.06);
+          }
+        };
+        box.appendChild(el);
+      }
+    }
+
+    function renderShop() {
+      document.getElementById('shopBalance').innerText = `Баланс: 🪙 ${wallet}`;
+      renderShopSection('wheelShop', WHEEL_OPTS, 'wheel');
+      renderShopSection('frameShop', FRAME_OPTS, 'frame');
+      renderShopSection('outfitShop', OUTFIT_OPTS, 'outfit');
+      const swBox = document.getElementById('colorSwatches');
+      swBox.innerHTML = '';
+      for (const col of COLORS) {
+        const s = document.createElement('div');
+        s.className = 'swatch' + (equipped.color === col ? ' active' : '');
+        s.style.background = col;
+        s.onclick = () => { equipped.color = col; saveShop(); renderShop(); };
+        swBox.appendChild(s);
+      }
+    }
 
     function hideAllOverlays() {
-      ['menuOverlay', 'garageOverlay', 'vipOverlay', 'endOverlay'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
+      ['menuOverlay', 'shopOverlay', 'vipOverlay', 'endOverlay', 'settingsOverlay'].forEach(id =>
+        document.getElementById(id).classList.add('hidden')
+      );
     }
-    function showOverlay(id) {
-      hideAllOverlays();
-      document.getElementById(id).classList.remove('hidden');
-    }
+    function showOverlay(id) { hideAllOverlays(); document.getElementById(id).classList.remove('hidden'); }
 
     function levelKey(m, l) { return `${m}_${l}`; }
     function isLevelUnlocked(m, l) {
@@ -398,7 +484,6 @@
           if (currentMap === 2 && !isVip) { showOverlay('vipOverlay'); return; }
           if (!unlocked) return;
           currentLevel = l;
-          playTone(520, 0.09, 'triangle', 0.08, 740);
           startLevel();
         };
         grid.appendChild(btn);
@@ -408,118 +493,147 @@
         t.classList.toggle('active', m === currentMap);
         t.innerText = m === 2 ? (isVip ? 'Хардкор' : 'Хардкор 🔒') : MAPS[m].name;
       });
-      document.getElementById('menuBest').innerText = `Рекорд: ${bestScore} • Пройдено: ${clearedSet.size}/30`;
+      document.getElementById('menuBest').innerText = `🪙 ${wallet} • Рекорд: ${bestScore} • Пройдено: ${clearedSet.size}/30`;
     }
 
     function showTrick(text) {
       const el = document.getElementById('trickBanner');
-      el.innerText = text;
-      el.classList.add('show');
+      el.innerText = text; el.classList.add('show');
       clearTimeout(trickTimeout);
-      trickTimeout = setTimeout(() => el.classList.remove('show'), 1150);
+      trickTimeout = setTimeout(() => el.classList.remove('show'), 1250);
     }
 
     function spawnParticles(x, y, color, count = 6, speed = 2.6) {
       for (let i = 0; i < count; i++) {
-        particles.push({
-          x, y, vx: (Math.random() - 0.5) * speed * 2 - 0.4, vy: (Math.random() - 0.7) * speed * 2,
-          life: 1, color, size: 2 + Math.random() * 2.8
-        });
+        particles.push({ x, y, vx: (Math.random() - 0.5) * speed * 2, vy: (Math.random() - 0.7) * speed * 2, life: 1, color, size: 2 + Math.random() * 2.8 });
       }
     }
 
+    // Длинные неповторяющиеся трассы с разными материалами рамп и покрытий
     function buildTrack() {
-      trackPoints = []; collectibles = [];
+      trackPoints = []; trackSurfaces = []; collectibles = []; ramps = [];
       const mapCfg = MAPS[currentMap];
-      const seed = (currentMap + 1) * 97 + (currentLevel + 1) * 31;
-      const rand = (n) => { const v = Math.sin(seed * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+      const diff = currentLevel / 9;
+      const seed = (currentMap + 1) * 997 + (currentLevel + 1) * 211;
+      const rand = (n) => { const v = Math.sin(seed * 19.31 + n * 97.73) * 43758.5453; return v - Math.floor(v); };
 
-      const count = mapCfg.lenBase + currentLevel * 2;
-      const amp = mapCfg.baseAmp + currentLevel * 5.5;
-      const rampH = mapCfg.rampBase + currentLevel * 6.5;
-      const rampEvery = Math.max(3, 7 - Math.floor(currentLevel / 3));
-
+      const count = mapCfg.lenBase + currentLevel * 6;
       let x = -220, y = height * 0.68;
+
       for (let i = 0; i < count; i++) {
         trackPoints.push({ x, y });
-        const step = 132 + Math.floor(rand(i) * 36);
+        const step = 148 + Math.floor(rand(i) * 48);
         x += step;
-        if (i < 3 || i >= count - 3) y = height * 0.68;
-        else {
-          const wave = Math.sin(i * (0.52 + (currentLevel % 4) * 0.11) + seed) * amp;
-          const dip = (currentMap >= 1 && i % (rampEvery + 2) === 1) ? 45 : 0;
-          const ramp = (i % rampEvery === 0) ? -(rampH * (0.75 + rand(i + 50) * 0.5)) : 0;
-          y = Math.min(height * 0.85, Math.max(height * 0.24, height * 0.65 + wave + ramp + dip));
+
+        let surface = 'asphalt';
+        const block = Math.floor(i / 18);
+        if (i > 6 && i < count - 6) {
+          if (block % 3 === 1 && (currentMap >= 1 || currentLevel >= 2)) surface = 'ice';
+          if (block % 3 === 2 && (currentMap >= 1 || currentLevel >= 4)) surface = 'sand';
         }
-        if (i > 3 && i < count - 3) {
-          if (rand(i + 100) > 0.35) collectibles.push({ x: x - step * 0.5, y: y - 58 - rand(i + 200) * 36, type: 'coin', taken: false });
-          if (i % 7 === 0) collectibles.push({ x: x - step * 0.5, y: y - 62, type: 'fuel', taken: false });
+        trackSurfaces.push(surface);
+
+        if (i < 4 || i >= count - 4) {
+          y = height * 0.68;
+        } else {
+          const wave = Math.sin(i * (0.29 + diff * 0.25) + seed * 0.03) * (mapCfg.baseAmp * (0.8 + diff * 0.9));
+          const kicker = (i % 9 === 0) ? -(mapCfg.rampBase * (0.7 + rand(i + 30) * 0.65)) : 0;
+          const drop = (i % 13 === 5) ? (45 + diff * 42) : 0;
+          y = Math.min(height * 0.86, Math.max(height * 0.20, height * 0.66 + wave + kicker + drop));
+        }
+
+        if (i > 5 && i < count - 5) {
+          if (i % 9 === 0) {
+            const mat = (i % 27 === 0) ? 'metal' : (surface === 'ice' ? 'ice' : 'wood');
+            ramps.push({ x: x - step * 0.4, y, mat, triggered: false });
+          }
+          if (rand(i + 120) > 0.48) {
+            collectibles.push({ x: x - step * 0.5, y: y - 78 - rand(i + 250) * 48, type: 'coin', taken: false });
+          }
+          // Редкий заряд (~раз в 26 сегментов)
+          if (i > 18 && i % 26 === 0) {
+            collectibles.push({ x: x - step * 0.5, y: y - 72, type: 'fuel', taken: false });
+          }
         }
       }
-      finishX = trackPoints[trackPoints.length - 3].x;
+      finishX = trackPoints[trackPoints.length - 4].x;
+
       for (let i = 0; i < trackPoints.length - 1; i++) {
         const p1 = trackPoints[i], p2 = trackPoints[i + 1];
-        const len = Math.hypot(p2.x - p1.x, p2.y - p1.y) + 16;
+        const surf = trackSurfaces[i];
+        const friction = surf === 'ice' ? 0.12 : (surf === 'sand' ? 2.5 : 1.05);
+        const len = Math.hypot(p2.x - p1.x, p2.y - p1.y) + 18;
         const seg = Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, {
-          isStatic: true, angle: Math.atan2(p2.y - p1.y, p2.x - p1.x), friction: 1.0, restitution: 0.06, label: 'ground'
+          isStatic: true, angle: Math.atan2(p2.y - p1.y, p2.x - p1.x), friction, restitution: surf === 'ice' ? 0.18 : 0.05, label: 'ground'
         });
         Composite.add(engine.world, seg);
       }
+    }
+
+    function getWheelRadius() {
+      return (WHEEL_OPTS.find(w => w.id === equipped.wheel) || WHEEL_OPTS[0]).radius;
     }
 
     function initWorld(enterPlaying) {
       Composite.clear(engine.world, false);
       particles = []; buildTrack();
       flips = 0; airFlipChain = 0; score = 0; coinsCollected = 0;
-      fuel = 100; wheelieTimer = 0; lastAngle = 0; accAngle = 0; shakePower = 0;
+      fuel = 100; wheelieTimer = 0; lastAngle = 0; accAngle = 0; riderLean = 0; shakePower = 0;
 
+      const r = getWheelRadius();
       const x = startX, y = height * 0.54, bikeGroup = Body.nextGroup(true);
-      frameBody = Bodies.rectangle(x, y, 62, 12, { collisionFilter: { group: bikeGroup }, density: 0.0032, friction: 0.4, frictionAir: 0.014, label: 'chassis' });
-      rearWheel = Bodies.circle(x - 32, y + 23, 18, { collisionFilter: { group: bikeGroup }, density: 0.0042, friction: 1.85, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
-      frontWheel = Bodies.circle(x + 32, y + 23, 18, { collisionFilter: { group: bikeGroup }, density: 0.0042, friction: 1.65, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
-      headSensor = Bodies.circle(x - 6, y - 30, 10, { collisionFilter: { group: bikeGroup }, isSensor: true, density: 0.0001, label: 'head' });
+      frameBody = Bodies.rectangle(x, y, 66, 12, { collisionFilter: { group: bikeGroup }, density: 0.0026, friction: 0.4, frictionAir: 0.012, label: 'chassis' });
+      rearWheel = Bodies.circle(x - 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.85, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
+      frontWheel = Bodies.circle(x + 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.65, restitution: 0.08, frictionAir: 0.008, label: 'wheel' });
+      // Голова жёстко привязана сверху рамы, но не сталкивается с землёй ниже оси
+      headSensor = Bodies.circle(x - 4, y - 36, 9, { collisionFilter: { group: bikeGroup }, isSensor: true, density: 0.0001, label: 'head' });
 
       Composite.add(engine.world, [
         frameBody, rearWheel, frontWheel, headSensor,
-        Constraint.create({ bodyA: frameBody, pointA: { x: -26, y: 4 }, bodyB: rearWheel, stiffness: 0.45, damping: 0.35, length: 22 }),
-        Constraint.create({ bodyA: frameBody, pointA: { x: 26, y: 4 }, bodyB: frontWheel, stiffness: 0.45, damping: 0.35, length: 22 }),
-        Constraint.create({ bodyA: frameBody, pointA: { x: -4, y: 4 }, bodyB: rearWheel, stiffness: 0.25, damping: 0.3, length: 34 }),
-        Constraint.create({ bodyA: frameBody, pointA: { x: 4, y: 4 }, bodyB: frontWheel, stiffness: 0.25, damping: 0.3, length: 34 }),
-        Constraint.create({ bodyA: frameBody, pointA: { x: -6, y: -30 }, bodyB: headSensor, stiffness: 1, length: 0 })
+        Constraint.create({ bodyA: frameBody, pointA: { x: -28, y: 4 }, bodyB: rearWheel, stiffness: 0.46, damping: 0.36, length: 24 }),
+        Constraint.create({ bodyA: frameBody, pointA: { x: 28, y: 4 }, bodyB: frontWheel, stiffness: 0.46, damping: 0.36, length: 24 }),
+        Constraint.create({ bodyA: frameBody, pointA: { x: -4, y: 4 }, bodyB: rearWheel, stiffness: 0.25, damping: 0.3, length: 36 }),
+        Constraint.create({ bodyA: frameBody, pointA: { x: 4, y: 4 }, bodyB: frontWheel, stiffness: 0.25, damping: 0.3, length: 36 }),
+        Constraint.create({ bodyA: frameBody, pointA: { x: -4, y: -36 }, bodyB: headSensor, stiffness: 1, length: 0 })
       ]);
+      if (isVip) { Body.setVelocity(frameBody, { x: 6.2, y: -1.8 }); showTrick('⚡ VIP ТУРБО-СТАРТ!'); }
       document.getElementById('trackHud').innerText = `${MAPS[currentMap].name} • Ур. ${currentLevel + 1}/10`;
       if (enterPlaying) { gameState = 'playing'; hideAllOverlays(); }
     }
-
     function startLevel() { initWorld(true); }
 
     function finishRun(isWin, title) {
       if (gameState !== 'playing') return;
       gameState = 'ended';
+      const mult = isVip ? 2 : 1;
+      wallet += coinsCollected * mult;
       if (isWin) {
         clearedSet.add(levelKey(currentMap, currentLevel));
         safeSet('tryukach_cleared', JSON.stringify([...clearedSet]));
-        score += 250 + (currentLevel + 1) * 25;
-        playTone(587, 0.16, 'triangle', 0.1, 880);
+        score += (350 + (currentLevel + 1) * 45) * mult;
+        wallet += 50 * mult;
+        playTone(587, 0.2, 'triangle', 0.1, 960);
       } else {
-        playTone(170, 0.28, 'sawtooth', 0.11, 75);
+        playTone(170, 0.26, 'sawtooth', 0.1, 75);
       }
       if (score > bestScore) { bestScore = score; safeSet('tryukach_best', String(bestScore)); }
+      saveShop();
       document.getElementById('endTitle').innerText = title;
-      document.getElementById('endStats').innerText = `Очки: ${score} | 🪙 ${coinsCollected} | Флипы: ${flips}`;
+      document.getElementById('endStats').innerText = `Очки: ${score} | +🪙 ${coinsCollected * mult + (isWin ? 50 * mult : 0)} | Флипы: ${flips}`;
       document.getElementById('nextLevelBtn').style.display = isWin ? 'block' : 'none';
-      renderLevelsGrid();
-      showOverlay('endOverlay');
+      renderLevelsGrid(); showOverlay('endOverlay');
     }
 
     Events.on(engine, 'collisionStart', (e) => {
       if (gameState !== 'playing') return;
       for (const pair of e.pairs) {
         const a = pair.bodyA.label, b = pair.bodyB.label;
-        if ((a === 'head' && b === 'ground') || (b === 'head' && a === 'ground')) {
-          shakePower = 10;
-          spawnParticles(headSensor.position.x, headSensor.position.y, '#ef4444', 18, 4);
-          finishRun(false, '💥 Падение!');
+        // Падение засчитываем только если байк реально перевёрнут вверх колёсами на землю
+        const upsideDown = Math.abs(Math.cos(frameBody.angle)) < 0.35 && frameBody.angle > 1.0 || frameBody.angle < -2.3;
+        if (((a === 'head' && b === 'ground') || (b === 'head' && a === 'ground')) && upsideDown) {
+          shakePower = 9;
+          spawnParticles(headSensor.position.x, headSensor.position.y, '#ef4444', 16, 3.5);
+          finishRun(false, '💥 Переворот!');
         }
       }
     });
@@ -529,10 +643,8 @@
       const el = document.getElementById(id);
       const on = (e) => { e.preventDefault(); unlockAudio(); input[key] = true; el.classList.add('active'); };
       const off = (e) => { e.preventDefault(); input[key] = false; el.classList.remove('active'); };
-      el.addEventListener('pointerdown', on);
-      el.addEventListener('pointerup', off);
-      el.addEventListener('pointerleave', off);
-      el.addEventListener('pointercancel', off);
+      el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off);
+      el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
     }
     bindPad('gasBtn', 'gas'); bindPad('brakeBtn', 'brake'); bindPad('tiltLeft', 'left'); bindPad('tiltRight', 'right');
 
@@ -550,28 +662,26 @@
       if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = false;
     });
 
-    // Входная анимация
     function enterFromSplash() {
       unlockAudio();
-      playTone(440, 0.14, 'triangle', 0.09, 660);
       const splash = document.getElementById('splashScreen');
-      splash.classList.add('fade-out');
-      setTimeout(() => splash.remove(), 480);
-      gameState = 'menu';
-      renderLevelsGrid();
-      showOverlay('menuOverlay');
+      if (splash) { splash.classList.add('fade-out'); setTimeout(() => splash.remove(), 420); }
+      gameState = 'menu'; renderLevelsGrid(); showOverlay('menuOverlay');
     }
     document.getElementById('splashEnterBtn').onclick = enterFromSplash;
-    setTimeout(() => { if (document.getElementById('splashScreen')) enterFromSplash(); }, 1800);
+    setTimeout(() => { if (document.getElementById('splashScreen')) enterFromSplash(); }, 1600);
 
-    // Звук вкл/выкл
-    document.getElementById('soundBtn').onclick = () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇';
-      if (soundEnabled) playTone(600, 0.08, 'sine', 0.07);
-    };
+    function syncAudioUI() {
+      const m = document.getElementById('musicToggleBtn'), s = document.getElementById('sfxToggleBtn');
+      m.innerText = musicEnabled ? 'ВКЛ' : 'ВЫКЛ'; s.innerText = sfxEnabled ? 'ВКЛ' : 'ВЫКЛ';
+      m.classList.toggle('off', !musicEnabled); s.classList.toggle('off', !sfxEnabled);
+    }
+    document.getElementById('settingsOpenBtn').onclick = () => { syncAudioUI(); showOverlay('settingsOverlay'); };
+    document.getElementById('settingsMenuBtn').onclick = () => { syncAudioUI(); showOverlay('settingsOverlay'); };
+    document.getElementById('settingsCloseBtn').onclick = () => showOverlay('menuOverlay');
+    document.getElementById('musicToggleBtn').onclick = () => { musicEnabled = !musicEnabled; if (musicEnabled) unlockAudio(); syncAudioUI(); };
+    document.getElementById('sfxToggleBtn').onclick = () => { sfxEnabled = !sfxEnabled; syncAudioUI(); };
 
-    // Клип TikTok
     let recorder = null, chunks = [], isRecording = false;
     const recBtn = document.getElementById('recBtn');
     recBtn.onclick = () => {
@@ -579,20 +689,17 @@
       if (!isRecording) {
         const stream = canvas.captureStream(30);
         const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-        recorder = new MediaRecorder(stream, { mimeType: mime });
-        chunks = [];
+        recorder = new MediaRecorder(stream, { mimeType: mime }); chunks = [];
         recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
         recorder.onstop = () => {
           const blob = new Blob(chunks, { type: 'video/webm' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a'); a.href = url; a.download = `tryukach-m${currentMap + 1}-l${currentLevel + 1}.webm`; a.click();
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tryukach-m${currentMap + 1}-l${currentLevel + 1}.webm`; a.click();
           showTrick('КЛИП СОХРАНЁН!');
         };
         recorder.start(); isRecording = true; recBtn.classList.add('rec'); recBtn.innerText = '■ Стоп';
       } else { recorder.stop(); isRecording = false; recBtn.classList.remove('rec'); recBtn.innerText = '● Клип'; }
     };
 
-    // Кнопки меню
     document.querySelectorAll('.map-tab').forEach(tab => {
       tab.onclick = () => {
         unlockAudio();
@@ -615,62 +722,73 @@
     document.getElementById('restartBtn').onclick = () => { unlockAudio(); startLevel(); };
     document.getElementById('endRestartBtn').onclick = () => { unlockAudio(); startLevel(); };
     document.getElementById('endMenuBtn').onclick = () => { gameState = 'menu'; renderLevelsGrid(); showOverlay('menuOverlay'); };
-    document.getElementById('garageOpenBtn').onclick = () => showOverlay('garageOverlay');
-    document.getElementById('garageCloseBtn').onclick = () => showOverlay('menuOverlay');
+    document.getElementById('shopOpenBtn').onclick = () => { renderShop(); showOverlay('shopOverlay'); };
+    document.getElementById('shopCloseBtn').onclick = () => { renderLevelsGrid(); showOverlay('menuOverlay'); };
     document.getElementById('vipOpenBtn').onclick = () => showOverlay('vipOverlay');
     document.getElementById('vipMenuBtn').onclick = () => showOverlay('vipOverlay');
     document.getElementById('vipCloseBtn').onclick = () => showOverlay('menuOverlay');
     document.getElementById('activateVipBtn').onclick = () => {
-      isVip = true; selectedSkin = 'cyber';
-      playTone(660, 0.14, 'triangle', 0.1, 990);
-      renderLevelsGrid(); showOverlay('menuOverlay'); showTrick('★ VIP АКТИВЕН — 30 УРОВНЕЙ!');
+      isVip = true; playTone(660, 0.16, 'triangle', 0.1, 990);
+      renderLevelsGrid(); showOverlay('menuOverlay'); showTrick('★ VIP x2 АКТИВЕН!');
     };
     document.getElementById('slowBtn').onclick = (e) => {
       if (!isVip) { showOverlay('vipOverlay'); return; }
       slowMo = !slowMo; e.target.classList.toggle('active', slowMo);
     };
-    document.querySelectorAll('.skin-item').forEach(el => {
-      el.onclick = () => {
-        const s = el.dataset.skin;
-        if (s !== 'street' && !isVip) { showOverlay('vipOverlay'); return; }
-        selectedSkin = s;
-        document.querySelectorAll('.skin-item').forEach(x => x.classList.remove('selected'));
-        el.classList.add('selected');
-      };
-    });
 
     Events.on(engine, 'beforeUpdate', () => {
       if (gameState !== 'playing') return;
-      const fuelDrain = isVip ? 0.032 : 0.048;
+      const mult = isVip ? 2 : 1;
+      const idx = Math.min(trackSurfaces.length - 1, Math.max(0, Math.floor((rearWheel.position.x + 220) / 165)));
+      const surf = trackSurfaces[idx] || 'asphalt';
+      const surfSpeed = surf === 'ice' ? 0.64 : (surf === 'sand' ? 0.36 : 0.52);
+
+      // Энергия тратится заметно и без регенерации
+      const fuelDrain = isVip ? 0.11 : 0.16;
       if (input.gas && fuel > 0) {
         fuel = Math.max(0, fuel - fuelDrain);
-        Body.setAngularVelocity(rearWheel, Math.min(0.48, rearWheel.angularVelocity + 0.035));
-        Body.setAngularVelocity(frontWheel, Math.min(0.44, frontWheel.angularVelocity + 0.015));
-        playPedalTick();
-        if (Math.random() < 0.35) spawnParticles(rearWheel.position.x, rearWheel.position.y + 16, SKINS[selectedSkin].trail, 1, 1.6);
+        Body.setAngularVelocity(rearWheel, Math.min(surfSpeed, rearWheel.angularVelocity + 0.042));
+        Body.setAngularVelocity(frontWheel, Math.min(surfSpeed * 0.9, frontWheel.angularVelocity + 0.018));
+        if (Math.random() < 0.3) spawnParticles(rearWheel.position.x, rearWheel.position.y + getWheelRadius(), equipped.color, 1, 1.5);
       }
       if (input.brake) {
-        Body.setAngularVelocity(rearWheel, Math.max(-0.32, rearWheel.angularVelocity - 0.032));
-        Body.setAngularVelocity(frontWheel, Math.max(-0.32, frontWheel.angularVelocity - 0.022));
+        Body.setAngularVelocity(rearWheel, Math.max(-0.35, rearWheel.angularVelocity - 0.035));
+        Body.setAngularVelocity(frontWheel, Math.max(-0.35, frontWheel.angularVelocity - 0.025));
       }
-      const spinPower = isVip ? 0.017 : 0.013;
-      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.18, frameBody.angularVelocity - spinPower));
-      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.18, frameBody.angularVelocity + spinPower));
 
-      if (fuel <= 0 && Math.abs(frameBody.velocity.x) < 0.35) finishRun(false, '⛽ Закончилась энергия!');
+      const targetLean = input.left ? -0.32 : (input.right ? 0.32 : 0);
+      riderLean += (targetLean - riderLean) * 0.16;
+      const spinPower = isVip ? 0.024 : 0.019;
+      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.24, frameBody.angularVelocity - spinPower));
+      if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.24, frameBody.angularVelocity + spinPower));
+
+      // Рампы из разных материалов
+      for (const r of ramps) {
+        if (!r.triggered && Math.hypot(frameBody.position.x - r.x, frameBody.position.y - r.y) < 62) {
+          r.triggered = true;
+          const boostX = r.mat === 'metal' ? 6.8 : (r.mat === 'ice' ? 5.6 : 4.5);
+          const boostY = r.mat === 'metal' ? -6.4 : (r.mat === 'ice' ? -5.0 : -4.4);
+          Body.setVelocity(frameBody, { x: frameBody.velocity.x + boostX, y: frameBody.velocity.y + boostY });
+          playTone(r.mat === 'metal' ? 520 : 380, 0.16, 'triangle', 0.08, 860);
+          score += 110 * mult;
+          showTrick(r.mat === 'metal' ? '⚙ МЕТАЛЛ-БУСТ!' : (r.mat === 'ice' ? '❄ ЛЁД-ВЫЛЕТ!' : '🪵 ДЕРЕВО-РАМПА!'));
+        }
+      }
+
+      if (fuel <= 0 && Math.abs(frameBody.velocity.x) < 0.35) finishRun(false, '⛽ Закончился заряд!');
 
       for (const c of collectibles) {
         if (c.taken) continue;
-        if (Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y) < 48) {
+        if (Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y) < 52) {
           c.taken = true;
           if (c.type === 'coin') {
-            coinsCollected += 1; score += 30;
-            playTone(920, 0.08, 'triangle', 0.08, 1240);
-            spawnParticles(c.x, c.y, '#fbbf24', 8, 2.4);
+            coinsCollected += 1; score += 40 * mult;
+            playTone(920, 0.08, 'triangle', 0.08, 1280);
           } else {
-            fuel = 100;
-            playTone(460, 0.16, 'sine', 0.09, 780);
-            showTrick('⚡ ЗАРЯД 100%!');
+            // Редкая канистра даёт лишь +22% заряда
+            fuel = Math.min(100, fuel + 22);
+            playTone(460, 0.16, 'sine', 0.08, 720);
+            showTrick('⚡ +22% ЗАРЯДА');
           }
         }
       }
@@ -683,76 +801,91 @@
       if (Math.abs(accAngle) >= Math.PI * 1.72) {
         const isBack = accAngle < 0;
         airFlipChain += 1; flips += 1;
-        const pts = 150 * airFlipChain; score += pts; accAngle = 0;
-        playTone(620 + airFlipChain * 120, 0.18, 'triangle', 0.09, 980);
-        showTrick(`🔥 ${airFlipChain > 1 ? `x${airFlipChain} ` : ''}${isBack ? 'BACKFLIP' : 'FRONTFLIP'} +${pts}!`);
-        spawnParticles(frameBody.position.x, frameBody.position.y, '#22d3ee', 14, 3.4);
+        const pts = (200 + airFlipChain * 100) * mult;
+        score += pts; accAngle = 0;
+        playTone(620 + airFlipChain * 110, 0.18, 'triangle', 0.09, 980);
+        showTrick(`🔥 ${airFlipChain >= 3 ? 'TRIPLE ' : (airFlipChain === 2 ? 'DOUBLE ' : '')}${isBack ? 'BACKFLIP' : 'FRONTFLIP'} +${pts}!`);
+        spawnParticles(frameBody.position.x, frameBody.position.y, '#fbbf24', 14, 3.2);
       }
 
-      const nearGround = trackPoints.some(p => Math.abs(p.x - rearWheel.position.x) < 90 && Math.abs(p.y - (rearWheel.position.y + 18)) < 20);
+      const nearGround = trackPoints.some(p => Math.abs(p.x - rearWheel.position.x) < 95 && Math.abs(p.y - (rearWheel.position.y + getWheelRadius())) < 24);
       if (nearGround) airFlipChain = 0;
 
-      if (frameBody.angle < -0.3 && frameBody.angle > -1.05 && Math.abs(frameBody.velocity.x) > 1.6) {
+      if (frameBody.angle < -0.28 && frameBody.angle > -1.1 && Math.abs(frameBody.velocity.x) > 1.5) {
         wheelieTimer += 1;
-        if (wheelieTimer === 40) { score += 70; wheelieTimer = 0; playTone(740, 0.1, 'sine', 0.07); showTrick('WHEELIE +70!'); }
+        if (wheelieTimer === 38) { score += 85 * mult; wheelieTimer = 0; showTrick(`WHEELIE +${85 * mult}!`); }
       } else wheelieTimer = 0;
 
       if (frameBody.position.x >= finishX) finishRun(true, `🏁 Уровень ${currentLevel + 1} пройден!`);
 
       const speedKmh = Math.floor(Math.hypot(frameBody.velocity.x, frameBody.velocity.y) * 10);
       const prog = Math.max(0, Math.min(100, ((frameBody.position.x - startX) / (finishX - startX)) * 100));
-      document.getElementById('scoreHud').innerText = `Очки: ${score}`;
-      document.getElementById('coinsHud').innerText = `🪙 ${coinsCollected} | Рекорд: ${bestScore}`;
+      document.getElementById('scoreHud').innerText = `Очки: ${score}${isVip ? ' (x2)' : ''}`;
+      document.getElementById('coinsHud').innerText = `🪙 ${wallet + coinsCollected * mult} | Рекорд: ${bestScore}`;
       document.getElementById('speedHud').innerText = `${speedKmh} км/ч`;
       document.getElementById('flipsHud').innerText = `Флипы: ${flips}`;
       document.getElementById('progressBar').style.width = `${prog}%`;
       const fBar = document.getElementById('fuelBar');
-      fBar.style.width = `${fuel}%`; fBar.style.background = fuel < 30 ? '#ef4444' : '#22c55e';
+      fBar.style.width = `${fuel}%`; fBar.style.background = fuel < 25 ? '#ef4444' : '#22c55e';
     });
 
-    function drawBike(skin) {
+    function drawBike() {
       if (!frameBody || !rearWheel || !frontWheel) return;
+      const r = getWheelRadius();
       const rx = rearWheel.position.x, ry = rearWheel.position.y, fx = frontWheel.position.x, fy = frontWheel.position.y;
       const cx = frameBody.position.x, cy = frameBody.position.y, ang = frameBody.angle;
+      const col = equipped.color;
 
+      // Колёса выбранного размера
       for (const w of [rearWheel, frontWheel]) {
         ctx.save(); ctx.translate(w.position.x, w.position.y); ctx.rotate(w.angle);
-        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = skin.rim; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(226,232,240,0.55)'; ctx.lineWidth = 1;
-        for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 15, Math.sin(a) * 15); ctx.stroke(); }
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = r > 20 ? 6 : 4.5; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, r - 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(226,232,240,0.6)'; ctx.lineWidth = 1;
+        for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 3), Math.sin(a) * (r - 3)); ctx.stroke(); }
         ctx.restore();
       }
-      ctx.save(); ctx.strokeStyle = skin.frame; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      const pSeat = { x: cx - Math.cos(ang) * 12 + Math.sin(ang) * 14, y: cy - Math.sin(ang) * 12 - Math.cos(ang) * 14 };
-      const pBB = { x: cx - Math.cos(ang) * 4 + Math.sin(ang) * 8, y: cy - Math.sin(ang) * 4 - Math.cos(ang) * 8 };
-      const pHead = { x: cx + Math.cos(ang) * 20 - Math.sin(ang) * 10, y: cy + Math.sin(ang) * 20 + Math.cos(ang) * 10 };
-      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(pSeat.x, pSeat.y); ctx.lineTo(pHead.x, pHead.y); ctx.lineTo(pBB.x, pBB.y); ctx.lineTo(rx, ry);
-      ctx.moveTo(pBB.x, pBB.y); ctx.lineTo(pSeat.x, pSeat.y); ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(fx, fy); ctx.stroke();
 
-      ctx.strokeStyle = skin.accent; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(pSeat.x - 8, pSeat.y - 2); ctx.lineTo(pSeat.x + 6, pSeat.y - 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(pHead.x - 3, pHead.y - 8); ctx.lineTo(pHead.x + 6, pHead.y - 4); ctx.stroke();
+      // Рама выбранного дизайна
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = equipped.frame === 'aero' ? 6.5 : (equipped.frame === 'cyber' ? 5.5 : 4.5);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const pSeat = { x: cx - Math.cos(ang) * 14 + Math.sin(ang) * 16, y: cy - Math.sin(ang) * 14 - Math.cos(ang) * 16 };
+      const pBB   = { x: cx - Math.cos(ang) * 4  + Math.sin(ang) * 9,  y: cy - Math.sin(ang) * 4  - Math.cos(ang) * 9 };
+      const pHead = { x: cx + Math.cos(ang) * 22 - Math.sin(ang) * 11, y: cy + Math.sin(ang) * 22 + Math.cos(ang) * 11 };
+      ctx.beginPath();
+      ctx.moveTo(rx, ry); ctx.lineTo(pSeat.x, pSeat.y); ctx.lineTo(pHead.x, pHead.y); ctx.lineTo(pBB.x, pBB.y); ctx.lineTo(rx, ry);
+      ctx.moveTo(pBB.x, pBB.y); ctx.lineTo(pSeat.x, pSeat.y); ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(fx, fy);
+      ctx.stroke();
 
-      const lean = input.left ? -5 : (input.right ? 5 : 0);
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.moveTo(pSeat.x, pSeat.y - 2); ctx.lineTo(pBB.x, pBB.y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(pSeat.x + lean * 0.4, pSeat.y - 4); ctx.lineTo(pSeat.x + 8 + lean, pSeat.y - 18); ctx.stroke();
-      ctx.strokeStyle = skin.frame; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(pSeat.x + 8 + lean, pSeat.y - 16); ctx.lineTo(pHead.x + 2, pHead.y - 5); ctx.stroke();
-      ctx.fillStyle = skin.helmet; ctx.beginPath(); ctx.arc(pSeat.x + 10 + lean, pSeat.y - 24, 9, 0, Math.PI * 2); ctx.fill();
+      // Седло и руль
+      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(pSeat.x - 9, pSeat.y - 2); ctx.lineTo(pSeat.x + 7, pSeat.y - 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pHead.x - 4, pHead.y - 9); ctx.lineTo(pHead.x + 7, pHead.y - 4); ctx.stroke();
+
+      // Райдер с одеждой и защитой головы от провала под раму
+      ctx.save();
+      ctx.translate(pSeat.x, pSeat.y - 2);
+      ctx.rotate(ang + riderLean);
+      const outfitColor = equipped.outfit === 'jersey' ? '#38bdf8' : (equipped.outfit === 'jacket' ? '#f59e0b' : '#e2e8f0');
+      ctx.strokeStyle = outfitColor; ctx.lineWidth = equipped.outfit === 'jacket' ? 7.5 : 5.5;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(8, -17); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(8, -14); ctx.lineTo(25, -4); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(10, -23, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(12, -26, 7, 5, 2); ctx.fill();
+      ctx.restore();
       ctx.restore();
     }
 
-    initWorld(false);
-    renderLevelsGrid();
+    initWorld(false); renderLevelsGrid(); renderShop(); syncAudioUI();
 
     function loop(now = 0) {
       const timeScale = slowMo ? 0.35 : 1;
       if (gameState === 'playing') Engine.update(engine, (1000 / 60) * timeScale);
 
-      width = canvas.width = window.innerWidth || 390;
-      height = canvas.height = window.innerHeight || 700;
+      width = canvas.width = window.innerWidth || 390; height = canvas.height = window.innerHeight || 700;
       const mapCfg = MAPS[currentMap];
       const bg = ctx.createLinearGradient(0, 0, 0, height);
       bg.addColorStop(0, mapCfg.skyTop); bg.addColorStop(1, mapCfg.skyBot);
@@ -762,30 +895,30 @@
       const shakeY = shakePower > 0.2 ? (Math.random() - 0.5) * shakePower : 0;
       shakePower *= 0.88;
 
-      const idleDrift = gameState !== 'playing' ? Math.sin(now * 0.0012) * 140 : 0;
+      const idleDrift = gameState !== 'playing' ? Math.sin(now * 0.001) * 180 : 0;
       const bx = (frameBody ? frameBody.position.x : startX) + idleDrift;
       const by = frameBody ? frameBody.position.y : height * 0.54;
       const camX = bx - width * 0.3 + shakeX, camY = by - height * 0.56 + shakeY;
-
-      ctx.fillStyle = 'rgba(255,255,255,0.04)';
-      for (let i = -2; i < 18; i++) {
-        const pX = ((i * 115) - (camX * 0.12) % 2000 + 2000) % 2000 - 200;
-        const bh = 80 + (i * 41 % 130);
-        ctx.fillRect(pX, height - bh - 35, 72, bh + 35);
-      }
 
       ctx.save(); ctx.translate(-camX, -camY);
       if (trackPoints.length) {
         ctx.beginPath(); ctx.moveTo(trackPoints[0].x, trackPoints[0].y);
         for (const p of trackPoints) ctx.lineTo(p.x, p.y);
-        ctx.lineTo(trackPoints[trackPoints.length - 1].x, trackPoints[trackPoints.length - 1].y + 950);
-        ctx.lineTo(trackPoints[0].x, trackPoints[0].y + 950); ctx.closePath();
+        ctx.lineTo(trackPoints[trackPoints.length - 1].x, trackPoints[trackPoints.length - 1].y + 1000);
+        ctx.lineTo(trackPoints[0].x, trackPoints[0].y + 1000); ctx.closePath();
         ctx.fillStyle = '#0b1220'; ctx.fill();
 
-        ctx.beginPath(); ctx.moveTo(trackPoints[0].x, trackPoints[0].y);
-        for (const p of trackPoints) ctx.lineTo(p.x, p.y);
-        ctx.strokeStyle = isVip ? SKINS[selectedSkin].trail : mapCfg.color;
-        ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+        for (let i = 0; i < trackPoints.length - 1; i++) {
+          const p1 = trackPoints[i], p2 = trackPoints[i + 1], surf = trackSurfaces[i];
+          ctx.strokeStyle = surf === 'ice' ? '#7dd3fc' : (surf === 'sand' ? '#d97706' : mapCfg.color);
+          ctx.lineWidth = surf === 'sand' ? 14 : 10; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+      }
+
+      for (const r of ramps) {
+        ctx.fillStyle = r.triggered ? '#475569' : (r.mat === 'metal' ? '#94a3b8' : (r.mat === 'ice' ? '#38bdf8' : '#b45309'));
+        ctx.beginPath(); ctx.moveTo(r.x - 24, r.y + 8); ctx.lineTo(r.x + 22, r.y - 14); ctx.lineTo(r.x + 26, r.y + 8); ctx.closePath(); ctx.fill();
       }
       for (const c of collectibles) {
         if (c.taken) continue;
@@ -801,10 +934,10 @@
         ctx.globalAlpha = pt.life; ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      drawBike(SKINS[selectedSkin]);
+      drawBike();
       ctx.restore();
 
-      if (!isVip) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = 'bold 12px system-ui'; ctx.fillText('ТрюКАЧ • @bot', 12, height - 96); }
+      if (!isVip) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = 'bold 12px system-ui'; ctx.fillText('ТрюКАЧ • @bot', 12, height - 108); }
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
