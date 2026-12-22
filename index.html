@@ -10,7 +10,7 @@
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      background: #070b14; color: #fff;
+      background: #060913; color: #fff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
     }
@@ -19,20 +19,26 @@
     .splash {
       position: fixed; inset: 0; z-index: 60;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, #162b4d 0%, #070b14 72%);
+      background: radial-gradient(circle at 50% 35%, #1d3557 0%, #060913 72%);
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
     .splash.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
+    .splash-glow {
+      position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #38bdf8, #fbbf24, #f472b6, #38bdf8);
+      filter: blur(54px); opacity: 0.35; animation: spinGlow 6s linear infinite;
+    }
+    @keyframes spinGlow { to { transform: rotate(360deg); } }
     .splash-title {
-      font-size: 46px; font-weight: 950; letter-spacing: 1px;
-      background: linear-gradient(135deg, #22d3ee, #fbbf24, #ec4899);
+      position: relative; z-index: 2; font-size: 46px; font-weight: 950; letter-spacing: 1px;
+      background: linear-gradient(135deg, #38bdf8, #fbbf24, #f472b6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .splash-sub { margin-top: 6px; font-size: 13px; color: #cbd5e1; }
+    .splash-sub { position: relative; z-index: 2; margin-top: 6px; font-size: 13px; color: #cbd5e1; }
     .splash-btn {
-      margin-top: 22px; padding: 13px 32px; border-radius: 999px; border: none;
+      position: relative; z-index: 2; margin-top: 22px; padding: 13px 32px; border-radius: 999px; border: none;
       font-size: 15px; font-weight: 900; color: #06101d; cursor: pointer;
-      background: linear-gradient(135deg, #22d3ee, #fbbf24);
+      background: linear-gradient(135deg, #38bdf8, #fbbf24);
     }
 
     .hud {
@@ -41,27 +47,28 @@
       gap: 8px; z-index: 15; pointer-events: none;
     }
     .hud-box {
-      background: rgba(10, 16, 30, 0.88); border: 1px solid rgba(255,255,255,0.15);
-      padding: 7px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 1.35;
+      background: rgba(9, 15, 30, 0.84); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 11px; border-radius: 14px; font-size: 12px; font-weight: 700; line-height: 1.35;
     }
     .hud-score { color: #38bdf8; font-size: 13px; }
     .hud-coins { color: #fbbf24; font-size: 12px; }
-    .fuel-wrap { margin-top: 4px; width: 104px; height: 8px; background: rgba(255,255,255,0.16); border-radius: 99px; overflow: hidden; }
-    .fuel-bar { height: 100%; width: 100%; background: #22c55e; transition: width 0.12s linear; }
+    .fuel-wrap { margin-top: 4px; width: 106px; height: 8px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
+    .fuel-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #22c55e, #a3e635); transition: width 0.12s linear; }
 
     .progress-wrap {
       position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-      width: 30%; max-width: 170px; height: 7px; background: rgba(255,255,255,0.15);
+      width: 30%; max-width: 170px; height: 7px; background: rgba(255,255,255,0.14);
       border-radius: 99px; overflow: hidden; z-index: 15; pointer-events: none;
     }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #f59e0b); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #f472b6, #fbbf24); }
 
     .top-actions {
       position: fixed; top: 68px; right: 10px;
       display: flex; gap: 6px; z-index: 25; flex-wrap: wrap; max-width: 230px; justify-content: flex-end;
     }
     .btn {
-      background: rgba(30, 41, 59, 0.95); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(22, 33, 56, 0.92); color: #fff; border: 1px solid rgba(255,255,255,0.2);
       border-radius: 11px; padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .btn.off { opacity: 0.48; }
@@ -71,7 +78,7 @@
 
     .trick-banner {
       position: fixed; top: 118px; left: 50%; transform: translateX(-50%);
-      font-size: 20px; font-weight: 950; color: #fbbf24; text-shadow: 0 3px 14px rgba(245,158,11,0.7);
+      font-size: 20px; font-weight: 950; color: #fbbf24; text-shadow: 0 4px 18px rgba(245,158,11,0.75);
       pointer-events: none; z-index: 25; opacity: 0; transition: opacity 0.2s, transform 0.2s; white-space: nowrap;
     }
     .trick-banner.show { opacity: 1; transform: translateX(-50%) scale(1.07); }
@@ -83,14 +90,14 @@
     .pad-group { display: flex; gap: 12px; pointer-events: auto; }
     .pad {
       width: 78px; height: 78px; border-radius: 24px;
-      background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.95));
-      border: 2px solid rgba(255,255,255,0.24);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
+      border: 2px solid rgba(255,255,255,0.22);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.48);
       color: #fff; font-size: 20px; font-weight: 900;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       touch-action: none;
     }
-    .pad span { font-size: 10px; opacity: 0.85; margin-top: 2px; letter-spacing: 0.4px; }
+    .pad span { font-size: 10px; opacity: 0.85; margin-top: 2px; }
     .pad.active { transform: translateY(2px) scale(0.96); border-color: #38bdf8; }
     .pad.gas { border-color: rgba(34,197,94,0.65); }
     .pad.gas.active { background: linear-gradient(180deg, #10b981, #047857); }
@@ -98,37 +105,32 @@
     .pad.brake.active { background: linear-gradient(180deg, #ef4444, #b91c1c); }
 
     .overlay {
-      position: fixed; inset: 0; background: rgba(5, 8, 17, 0.84);
+      position: fixed; inset: 0; background: rgba(4, 8, 18, 0.84); backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center; z-index: 45; padding: 12px;
     }
     .overlay.hidden { display: none !important; }
     .card {
-      position: relative;
-      width: 100%; max-width: 410px; max-height: 92vh; overflow-y: auto;
-      background: #0f172a; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 22px; padding: 20px 18px 18px; text-align: center;
+      position: relative; width: 100%; max-width: 410px; max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, #111b31, #0b1222);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 20px 18px 18px; text-align: center;
     }
     .close-x {
-      position: absolute; top: 12px; right: 12px;
-      width: 32px; height: 32px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: #1e293b; color: #e2e8f0;
-      font-size: 18px; font-weight: 800; line-height: 1;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 5;
+      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2); background: #1e293b; color: #e2e8f0;
+      font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .close-x:active { transform: scale(0.92); background: #334155; }
 
     .logo {
       font-size: 30px; font-weight: 950; margin: 0 0 2px;
-      background: linear-gradient(135deg, #22d3ee, #fbbf24, #ec4899);
+      background: linear-gradient(135deg, #38bdf8, #fbbf24, #f472b6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
     .menu-grid { display: flex; flex-direction: column; gap: 8px; }
     .cta {
       width: 100%; padding: 12px; border-radius: 13px; border: none; font-size: 13px; font-weight: 850; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, #0284c7, #22d3ee);
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
     }
     .cta.secondary { background: #1e293b; border: 1px solid rgba(255,255,255,0.16); }
     .cta.vip-cta { background: linear-gradient(135deg, #f59e0b, #ec4899); }
@@ -148,15 +150,12 @@
     .lvl-btn.done { border-color: #22c55e; color: #86efac; }
     .lvl-btn.locked { opacity: 0.45; }
 
-    /* Превью в магазине */
     .preview-box {
       width: 100%; height: 146px; border-radius: 16px;
       background: radial-gradient(circle at 50% 65%, #1e293b 0%, #091020 85%);
-      border: 1px solid rgba(255,255,255,0.14);
-      margin-bottom: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14); margin-bottom: 12px; overflow: hidden;
     }
     #shopPreview { width: 100%; height: 100%; display: block; }
-
     .shop-section { text-align: left; margin-bottom: 11px; }
     .shop-title { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
     .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -167,24 +166,23 @@
     .shop-item.active { border-color: #22c55e; background: rgba(34,197,94,0.16); }
     .shop-price { display: block; margin-top: 3px; font-size: 10px; color: #fbbf24; }
     .swatch-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .swatch {
-      width: 30px; height: 30px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
-    }
-    .swatch.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px #22d3ee; }
+    .swatch { width: 30px; height: 30px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.35); cursor: pointer; }
+    .swatch.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px #38bdf8; }
 
     .setting-row {
       display: flex; justify-content: space-between; align-items: center;
       background: #1e293b; border: 1px solid rgba(255,255,255,0.14);
       border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; font-size: 13px; font-weight: 700;
     }
-    .vip-list { text-align: left; font-size: 12px; color: #e2e8f0; margin: 10px 0 14px; padding-left: 16px; line-height: 1.65; }
+    .vip-list { text-align: left; font-size: 12px; color: #e2e8f0; margin: 10px 0 14px; padding-left: 16px; line-height: 1.68; }
   </style>
 </head>
 <body>
 
   <div class="splash" id="splashScreen">
+    <div class="splash-glow"></div>
     <div class="splash-title">ТрюКАЧ</div>
-    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • Тюнинг</div>
+    <div class="splash-sub">Антиграв Вело-Триал • 30 трасс • HD-рендер</div>
     <button class="splash-btn" id="splashEnterBtn" type="button">Войти в игру</button>
   </div>
 
@@ -197,7 +195,7 @@
     <div class="hud-box" style="text-align:right;">
       <div id="speedHud">0 км/ч</div>
       <div id="flipsHud" style="color:#fbbf24;">Флипы: 0</div>
-      <div id="trackHud" style="color:#22d3ee;font-size:10px;">Неон Сити • Ур. 1/10</div>
+      <div id="trackHud" style="color:#38bdf8;font-size:10px;">Неон Сити • Ур. 1/10</div>
     </div>
   </div>
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -243,7 +241,7 @@
           <button class="cta secondary" id="shopOpenBtn" type="button">🛒 Магазин</button>
           <button class="cta secondary" id="settingsMenuBtn" type="button">⚙ Аудио</button>
         </div>
-        <button class="cta vip-cta" id="vipMenuBtn" type="button">★ VIP 149₽ — x2 очки и бонусы</button>
+        <button class="cta vip-cta" id="vipMenuBtn" type="button">★ VIP за Звёзды — щит, магнит, x2</button>
       </div>
     </div>
   </div>
@@ -254,31 +252,11 @@
       <button class="close-x" data-close="shop" type="button">×</button>
       <h3 style="margin:0 0 2px;">Магазин тюнинга</h3>
       <div class="subtitle" id="shopBalance">Баланс: 🪙 0</div>
-
-      <div class="preview-box">
-        <canvas id="shopPreview" width="360" height="146"></canvas>
-      </div>
-
-      <div class="shop-section">
-        <div class="shop-title">Размер колёс</div>
-        <div class="shop-grid" id="wheelShop"></div>
-      </div>
-
-      <div class="shop-section">
-        <div class="shop-title">Дизайн рамы</div>
-        <div class="shop-grid" id="frameShop"></div>
-      </div>
-
-      <div class="shop-section">
-        <div class="shop-title">Одежда райдера</div>
-        <div class="shop-grid" id="outfitShop"></div>
-      </div>
-
-      <div class="shop-section">
-        <div class="shop-title">Цвет экипировки и рамы</div>
-        <div class="swatch-row" id="colorSwatches"></div>
-      </div>
-
+      <div class="preview-box"><canvas id="shopPreview" width="360" height="146"></canvas></div>
+      <div class="shop-section"><div class="shop-title">Размер колёс</div><div class="shop-grid" id="wheelShop"></div></div>
+      <div class="shop-section"><div class="shop-title">Дизайн рамы</div><div class="shop-grid" id="frameShop"></div></div>
+      <div class="shop-section"><div class="shop-title">Одежда райдера</div><div class="shop-grid" id="outfitShop"></div></div>
+      <div class="shop-section"><div class="shop-title">Цвет экипировки и рамы</div><div class="swatch-row" id="colorSwatches"></div></div>
       <button class="cta" id="shopCloseBtn" type="button">Готово</button>
     </div>
   </div>
@@ -288,15 +266,9 @@
     <div class="card">
       <button class="close-x" data-close="settings" type="button">×</button>
       <h3 style="margin:0 0 4px;">Настройки аудио</h3>
-      <div class="subtitle">Управление звуком в игре</div>
-      <div class="setting-row">
-        <span>🎵 Музыка</span>
-        <button class="btn" id="musicToggleBtn" type="button">ВКЛ</button>
-      </div>
-      <div class="setting-row">
-        <span>🔊 Звуки трюков</span>
-        <button class="btn" id="sfxToggleBtn" type="button">ВКЛ</button>
-      </div>
+      <div class="subtitle">Музыка играет только во время заезда</div>
+      <div class="setting-row"><span>🎵 Музыка</span><button class="btn" id="musicToggleBtn" type="button">ВКЛ</button></div>
+      <div class="setting-row"><span>🔊 Звуки трюков</span><button class="btn" id="sfxToggleBtn" type="button">ВКЛ</button></div>
       <button class="cta" id="settingsCloseBtn" type="button">Готово</button>
     </div>
   </div>
@@ -306,15 +278,15 @@
     <div class="card">
       <button class="close-x" data-close="vip" type="button">×</button>
       <div class="logo" style="font-size:26px;">ТрюКАЧ VIP</div>
-      <div class="subtitle">149 ₽ / мес</div>
+      <div class="subtitle">Подписка за Telegram Stars (XTR)</div>
       <ul class="vip-list">
-        <li><b>x2 очки и монеты</b> за каждый заезд</li>
-        <li><b>Карта «Кибер-Ад»</b> (уровни 21–30)</li>
-        <li><b>Слоу-мо 0.5x</b> и турбо-разгон</li>
-        <li><b>Без водяного знака</b> на клипах</li>
+        <li><b>1 щит от переворота</b> за каждый заезд</li>
+        <li><b>Авто-магнит монет</b> в радиусе полёта</li>
+        <li><b>x2 очки и монеты</b> + слоу-мо 0.5x</li>
+        <li><b>Открыты все 30 трасс</b> и нет ватермарки</li>
       </ul>
       <div class="menu-grid">
-        <button class="cta vip-cta" id="activateVipBtn" type="button">Активировать VIP (тест)</button>
+        <button class="cta vip-cta" id="buyStarsVipBtn" type="button">⭐ Купить VIP за Звёзды (тест)</button>
         <button class="cta secondary" id="vipCloseBtn" type="button">Закрыть</button>
       </div>
     </div>
@@ -341,54 +313,59 @@
     function safeGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-    // Аудио
-    let audioCtx = null, sfxEnabled = true, musicEnabled = true, musicTimer = null, musicStep = 0;
-    function unlockAudio() {
+    // Аудио — строго только во время активного заезда и без фоновой игры при сворачивании
+    let audioCtx = null, sfxEnabled = true, musicEnabled = true, musicTimer = null, musicStep = 0, appVisible = true;
+    const melody = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
+    const bass   = [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 146.83, 146.83];
+
+    function stopMusic() {
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (audioCtx && audioCtx.state === 'running') { try { audioCtx.suspend(); } catch (e) {} }
+    }
+    function syncMusicState() {
+      if (!appVisible || gameState !== 'playing' || !musicEnabled) { stopMusic(); return; }
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        if (musicEnabled && !musicTimer) startMusicLoop();
+        if (!musicTimer) {
+          musicTimer = setInterval(() => {
+            if (!appVisible || gameState !== 'playing' || !musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
+            const now = audioCtx.currentTime, i = musicStep % 8;
+            const mo = audioCtx.createOscillator(), mg = audioCtx.createGain();
+            mo.type = 'triangle'; mo.frequency.setValueAtTime(melody[i], now);
+            mg.gain.setValueAtTime(0.032, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            mo.connect(mg); mg.connect(audioCtx.destination); mo.start(now); mo.stop(now + 0.16);
+            const bo = audioCtx.createOscillator(), bg = audioCtx.createGain();
+            bo.type = 'sine'; bo.frequency.setValueAtTime(bass[i], now);
+            bg.gain.setValueAtTime(0.04, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+            bo.connect(bg); bg.connect(audioCtx.destination); bo.start(now); bo.stop(now + 0.19);
+            musicStep++;
+          }, 190);
+        }
       } catch (e) {}
     }
     function playTone(freq, dur = 0.1, type = 'triangle', vol = 0.08, slideTo = null) {
-      if (!sfxEnabled) return;
+      if (!sfxEnabled || !appVisible) return;
       try {
-        unlockAudio();
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
         o.type = type; o.frequency.setValueAtTime(freq, now);
         if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
         g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
         o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur);
       } catch (e) {}
     }
-    const melody = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
-    const bass   = [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 146.83, 146.83];
-    function startMusicLoop() {
-      if (musicTimer) return;
-      musicTimer = setInterval(() => {
-        if (!musicEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime, i = musicStep % 8;
-        const mo = audioCtx.createOscillator(), mg = audioCtx.createGain();
-        mo.type = 'triangle'; mo.frequency.setValueAtTime(melody[i], now);
-        mg.gain.setValueAtTime(0.032, now); mg.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        mo.connect(mg); mg.connect(audioCtx.destination); mo.start(now); mo.stop(now + 0.16);
-        const bo = audioCtx.createOscillator(), bg = audioCtx.createGain();
-        bo.type = 'sine'; bo.frequency.setValueAtTime(bass[i], now);
-        bg.gain.setValueAtTime(0.04, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-        bo.connect(bg); bg.connect(audioCtx.destination); bo.start(now); bo.stop(now + 0.19);
-        musicStep++;
-      }, 190);
-    }
+    document.addEventListener('visibilitychange', () => { appVisible = !document.hidden; syncMusicState(); });
+    window.addEventListener('blur', () => { appVisible = false; stopMusic(); });
+    window.addEventListener('focus', () => { appVisible = true; syncMusicState(); });
+    window.addEventListener('pagehide', () => { appVisible = false; stopMusic(); });
 
     const { Engine, Bodies, Composite, Constraint, Body, Events } = Matter;
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const pCanvas = document.getElementById('shopPreview');
     const pCtx = pCanvas.getContext('2d');
-    let width = canvas.width = window.innerWidth || 390;
-    let height = canvas.height = window.innerHeight || 700;
 
     const WHEEL_OPTS = [
       { id: '26', name: '26" Trail', radius: 17, price: 0 },
@@ -405,13 +382,13 @@
       { id: 'jersey', name: 'Джерси', price: 160 },
       { id: 'jacket', name: 'Куртка', price: 320 }
     ];
-    const COLORS = ['#22d3ee', '#f97316', '#ec4899', '#eab308', '#a855f7', '#22c55e'];
+    const COLORS = ['#38bdf8', '#f97316', '#ec4899', '#eab308', '#a855f7', '#22c55e'];
 
     let wallet = parseInt(safeGet('tryukach_wallet', '150'), 10) || 150;
     let owned = new Set(JSON.parse(safeGet('tryukach_owned', '["26","classic","hoodie"]')));
-    let equipped = JSON.parse(safeGet('tryukach_eq', '{"wheel":"26","frame":"classic","outfit":"hoodie","color":"#22d3ee"}'));
+    let equipped = JSON.parse(safeGet('tryukach_eq', '{"wheel":"26","frame":"classic","outfit":"hoodie","color":"#38bdf8"}'));
 
-    let isVip = false, currentMap = 0, currentLevel = 0, slowMo = false, gameState = 'menu';
+    let isVip = false, vipShield = 0, currentMap = 0, currentLevel = 0, slowMo = false, gameState = 'menu';
     let clearedSet = new Set(JSON.parse(safeGet('tryukach_cleared', '[]')));
     let bestScore = parseInt(safeGet('tryukach_best', '0'), 10) || 0;
 
@@ -421,41 +398,26 @@
     let particles = [], collectibles = [], ramps = [], trickTimeout = null;
 
     const MAPS = [
-      { name: 'Неон Сити',     baseAmp: 48,  rampBase: 76,  lenBase: 92,  color: '#22d3ee', skyTop: '#060c1f', skyBot: '#132544', vibe: 'city' },
-      { name: 'Закатный Парк', baseAmp: 82,  rampBase: 120, lenBase: 108, color: '#fb923c', skyTop: '#240f26', skyBot: '#5c241e', vibe: 'sunset' },
-      { name: 'Кибер-Ад',      baseAmp: 108, rampBase: 158, lenBase: 124, color: '#f472b6', skyTop: '#1c0512', skyBot: '#3d0c28', vibe: 'cyber' }
+      { name: 'Неон Сити',     baseAmp: 46,  rampBase: 82,  lenBase: 94,  color: '#38bdf8', skyTop: '#050b1c', skyBot: '#13284b', vibe: 'city' },
+      { name: 'Закатный Парк', baseAmp: 86,  rampBase: 126, lenBase: 110, color: '#fb923c', skyTop: '#220d26', skyBot: '#62231e', vibe: 'sunset' },
+      { name: 'Кибер-Ад',      baseAmp: 112, rampBase: 162, lenBase: 126, color: '#f472b6', skyTop: '#1a0412', skyBot: '#420b2c', vibe: 'cyber' }
     ];
 
     const engine = Engine.create({ positionIterations: 10, velocityIterations: 8 });
-    // Более лёгкая гравитация для комфортных сальто вперёд/назад
     engine.gravity.y = 0.26;
 
     let frameBody, rearWheel, frontWheel, headSensor, trackPoints = [], trackSurfaces = [];
 
     function getWheelRadius() { return (WHEEL_OPTS.find(w => w.id === equipped.wheel) || WHEEL_OPTS[0]).radius; }
-    function saveShop() {
-      safeSet('tryukach_wallet', String(wallet));
-      safeSet('tryukach_owned', JSON.stringify([...owned]));
-      safeSet('tryukach_eq', JSON.stringify(equipped));
-    }
+    function saveShop() { safeSet('tryukach_wallet', String(wallet)); safeSet('tryukach_owned', JSON.stringify([...owned])); safeSet('tryukach_eq', JSON.stringify(equipped)); }
 
-    // Отрисовка превью велосипеда с райдером в магазине
     function drawShopPreview() {
       const w = pCanvas.width, h = pCanvas.height;
       pCtx.clearRect(0, 0, w, h);
+      pCtx.fillStyle = 'rgba(255,255,255,0.06)'; pCtx.fillRect(0, h - 22, w, 22);
+      pCtx.fillStyle = 'rgba(0,0,0,0.45)'; pCtx.beginPath(); pCtx.ellipse(w / 2, h - 22, 66, 8, 0, 0, Math.PI * 2); pCtx.fill();
 
-      // Пол и тень
-      pCtx.fillStyle = 'rgba(255,255,255,0.06)';
-      pCtx.fillRect(0, h - 22, w, 22);
-      pCtx.fillStyle = 'rgba(0,0,0,0.45)';
-      pCtx.beginPath(); pCtx.ellipse(w / 2, h - 22, 66, 8, 0, 0, Math.PI * 2); pCtx.fill();
-
-      const r = getWheelRadius();
-      const cx = w / 2, groundY = h - 24;
-      const rx = cx - 44, fx = cx + 44, wy = groundY - r;
-      const col = equipped.color;
-
-      // Колёса
+      const r = getWheelRadius(), cx = w / 2, groundY = h - 24, rx = cx - 44, fx = cx + 44, wy = groundY - r, col = equipped.color;
       for (const wx of [rx, fx]) {
         pCtx.save(); pCtx.translate(wx, wy);
         pCtx.strokeStyle = '#0f172a'; pCtx.lineWidth = r > 20 ? 7 : 5; pCtx.beginPath(); pCtx.arc(0, 0, r, 0, Math.PI * 2); pCtx.stroke();
@@ -464,103 +426,66 @@
         for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; pCtx.beginPath(); pCtx.moveTo(0, 0); pCtx.lineTo(Math.cos(a) * (r - 4), Math.sin(a) * (r - 4)); pCtx.stroke(); }
         pCtx.restore();
       }
-
-      // Рама
-      const pSeat = { x: cx - 18, y: wy - 36 };
-      const pBB   = { x: cx - 4,  y: wy - 8 };
-      const pHead = { x: cx + 26, y: wy - 34 };
-      pCtx.strokeStyle = col;
-      pCtx.lineWidth = equipped.frame === 'aero' ? 7.5 : (equipped.frame === 'cyber' ? 6.5 : 5);
+      const pSeat = { x: cx - 18, y: wy - 36 }, pBB = { x: cx - 4, y: wy - 8 }, pHead = { x: cx + 26, y: wy - 34 };
+      pCtx.strokeStyle = col; pCtx.lineWidth = equipped.frame === 'aero' ? 7.5 : (equipped.frame === 'cyber' ? 6.5 : 5);
       pCtx.lineCap = 'round'; pCtx.lineJoin = 'round';
-      pCtx.beginPath();
-      pCtx.moveTo(rx, wy); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.lineTo(pHead.x, pHead.y); pCtx.lineTo(pBB.x, pBB.y); pCtx.lineTo(rx, wy);
-      pCtx.moveTo(pBB.x, pBB.y); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.moveTo(pHead.x, pHead.y); pCtx.lineTo(fx, wy);
-      pCtx.stroke();
+      pCtx.beginPath(); pCtx.moveTo(rx, wy); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.lineTo(pHead.x, pHead.y); pCtx.lineTo(pBB.x, pBB.y); pCtx.lineTo(rx, wy);
+      pCtx.moveTo(pBB.x, pBB.y); pCtx.lineTo(pSeat.x, pSeat.y); pCtx.moveTo(pHead.x, pHead.y); pCtx.lineTo(fx, wy); pCtx.stroke();
 
-      // Седло и руль
       pCtx.strokeStyle = '#f8fafc'; pCtx.lineWidth = 4;
       pCtx.beginPath(); pCtx.moveTo(pSeat.x - 10, pSeat.y - 2); pCtx.lineTo(pSeat.x + 8, pSeat.y - 2); pCtx.stroke();
       pCtx.beginPath(); pCtx.moveTo(pHead.x - 4, pHead.y - 9); pCtx.lineTo(pHead.x + 9, pHead.y - 4); pCtx.stroke();
 
-      // Райдер
       const outfitCol = equipped.outfit === 'jersey' ? '#38bdf8' : (equipped.outfit === 'jacket' ? '#f59e0b' : '#e2e8f0');
       pCtx.strokeStyle = outfitCol; pCtx.lineWidth = equipped.outfit === 'jacket' ? 9 : 6.5;
       pCtx.beginPath(); pCtx.moveTo(pSeat.x, pSeat.y - 2); pCtx.lineTo(pSeat.x + 12, pSeat.y - 26); pCtx.stroke();
       pCtx.strokeStyle = col; pCtx.lineWidth = 4.5;
       pCtx.beginPath(); pCtx.moveTo(pSeat.x + 10, pSeat.y - 22); pCtx.lineTo(pHead.x + 3, pHead.y - 6); pCtx.stroke();
-      pCtx.fillStyle = '#ffffff'; pCtx.beginPath(); pCtx.arc(pSeat.x + 14, pSeat.y - 34, 11.5, 0, Math.PI * 2); pCtx.fill();
+      pCtx.fillStyle = '#fff'; pCtx.beginPath(); pCtx.arc(pSeat.x + 14, pSeat.y - 34, 11.5, 0, Math.PI * 2); pCtx.fill();
       pCtx.fillStyle = '#0f172a'; pCtx.beginPath(); pCtx.roundRect(pSeat.x + 16, pSeat.y - 38, 9, 6, 2); pCtx.fill();
     }
 
     function renderShopSection(containerId, items, key) {
-      const box = document.getElementById(containerId);
-      box.innerHTML = '';
+      const box = document.getElementById(containerId); box.innerHTML = '';
       for (const it of items) {
         const isOwned = owned.has(it.id), isEq = equipped[key] === it.id;
         const el = document.createElement('div');
         el.className = 'shop-item' + (isEq ? ' active' : '');
         el.innerHTML = `${it.name}<span class="shop-price">${isEq ? 'Надето' : (isOwned ? 'Надеть' : `🪙 ${it.price}`)}</span>`;
         el.onclick = () => {
-          unlockAudio();
-          if (isOwned) {
-            equipped[key] = it.id; saveShop(); renderShop(); initWorld(false);
-          } else if (wallet >= it.price) {
-            wallet -= it.price; owned.add(it.id); equipped[key] = it.id;
-            playTone(700, 0.14, 'triangle', 0.09, 1050);
-            saveShop(); renderShop(); initWorld(false);
-          } else playTone(180, 0.12, 'sawtooth', 0.06);
+          if (isOwned) { equipped[key] = it.id; saveShop(); renderShop(); initWorld(false); }
+          else if (wallet >= it.price) { wallet -= it.price; owned.add(it.id); equipped[key] = it.id; playTone(700, 0.14, 'triangle', 0.09, 1050); saveShop(); renderShop(); initWorld(false); }
+          else playTone(180, 0.12, 'sawtooth', 0.06);
         };
         box.appendChild(el);
       }
     }
-
     function renderShop() {
       document.getElementById('shopBalance').innerText = `Баланс: 🪙 ${wallet}`;
       renderShopSection('wheelShop', WHEEL_OPTS, 'wheel');
       renderShopSection('frameShop', FRAME_OPTS, 'frame');
       renderShopSection('outfitShop', OUTFIT_OPTS, 'outfit');
-      const swBox = document.getElementById('colorSwatches');
-      swBox.innerHTML = '';
+      const swBox = document.getElementById('colorSwatches'); swBox.innerHTML = '';
       for (const col of COLORS) {
-        const s = document.createElement('div');
-        s.className = 'swatch' + (equipped.color === col ? ' active' : '');
-        s.style.background = col;
-        s.onclick = () => { equipped.color = col; saveShop(); renderShop(); };
-        swBox.appendChild(s);
+        const s = document.createElement('div'); s.className = 'swatch' + (equipped.color === col ? ' active' : ''); s.style.background = col;
+        s.onclick = () => { equipped.color = col; saveShop(); renderShop(); }; swBox.appendChild(s);
       }
       drawShopPreview();
     }
 
-    function hideAllOverlays() {
-      ['menuOverlay', 'shopOverlay', 'vipOverlay', 'endOverlay', 'settingsOverlay'].forEach(id =>
-        document.getElementById(id).classList.add('hidden')
-      );
-    }
-    function showOverlay(id) { hideAllOverlays(); document.getElementById(id).classList.remove('hidden'); }
-
+    function hideAllOverlays() { ['menuOverlay', 'shopOverlay', 'vipOverlay', 'endOverlay', 'settingsOverlay'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+    function showOverlay(id) { gameState = 'menu'; syncMusicState(); hideAllOverlays(); document.getElementById(id).classList.remove('hidden'); }
     function levelKey(m, l) { return `${m}_${l}`; }
-    function isLevelUnlocked(m, l) {
-      if (m === 2 && !isVip) return false;
-      if (l === 0) return true;
-      return clearedSet.has(levelKey(m, l - 1)) || isVip;
-    }
+    function isLevelUnlocked(m, l) { if (m === 2 && !isVip) return false; if (l === 0) return true; return clearedSet.has(levelKey(m, l - 1)) || isVip; }
 
     function renderLevelsGrid() {
-      const grid = document.getElementById('levelsGrid');
-      grid.innerHTML = '';
+      const grid = document.getElementById('levelsGrid'); grid.innerHTML = '';
       for (let l = 0; l < 10; l++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const unlocked = isLevelUnlocked(currentMap, l);
-        const done = clearedSet.has(levelKey(currentMap, l));
+        const btn = document.createElement('button'); btn.type = 'button';
+        const unlocked = isLevelUnlocked(currentMap, l), done = clearedSet.has(levelKey(currentMap, l));
         btn.className = 'lvl-btn' + (l === currentLevel ? ' current' : '') + (done ? ' done' : '') + (!unlocked ? ' locked' : '');
         btn.innerText = unlocked ? `${l + 1}` : '🔒';
-        btn.onclick = () => {
-          unlockAudio();
-          if (currentMap === 2 && !isVip) { showOverlay('vipOverlay'); return; }
-          if (!unlocked) return;
-          currentLevel = l; startLevel();
-        };
+        btn.onclick = () => { if (currentMap === 2 && !isVip) { showOverlay('vipOverlay'); return; } if (!unlocked) return; currentLevel = l; startLevel(); };
         grid.appendChild(btn);
       }
       document.querySelectorAll('.map-tab').forEach(t => {
@@ -572,73 +497,65 @@
     }
 
     function showTrick(text) {
-      const el = document.getElementById('trickBanner');
-      el.innerText = text; el.classList.add('show');
-      clearTimeout(trickTimeout);
-      trickTimeout = setTimeout(() => el.classList.remove('show'), 1250);
+      const el = document.getElementById('trickBanner'); el.innerText = text; el.classList.add('show');
+      clearTimeout(trickTimeout); trickTimeout = setTimeout(() => el.classList.remove('show'), 1250);
     }
-
     function spawnParticles(x, y, color, count = 6, speed = 2.6) {
-      for (let i = 0; i < count; i++) {
-        particles.push({ x, y, vx: (Math.random() - 0.5) * speed * 2, vy: (Math.random() - 0.7) * speed * 2, life: 1, color, size: 2 + Math.random() * 2.8 });
-      }
+      for (let i = 0; i < count; i++) particles.push({ x, y, vx: (Math.random() - 0.5) * speed * 2, vy: (Math.random() - 0.7) * speed * 2, life: 1, color, size: 2 + Math.random() * 2.8 });
     }
-
     function updateFuelHud() {
       const fBar = document.getElementById('fuelBar');
       fBar.style.width = `${Math.max(0, Math.min(100, fuel))}%`;
-      fBar.style.background = fuel < 25 ? '#ef4444' : '#22c55e';
+      fBar.style.background = fuel < 25 ? '#ef4444' : 'linear-gradient(90deg, #22c55e, #a3e635)';
     }
 
     function buildTrack() {
+      const viewH = window.innerHeight || 700;
       trackPoints = []; trackSurfaces = []; collectibles = []; ramps = [];
-      const mapCfg = MAPS[currentMap];
-      const diff = currentLevel / 9;
+      const mapCfg = MAPS[currentMap], diff = currentLevel / 9;
       const seed = (currentMap + 1) * 1009 + (currentLevel + 1) * 313;
       const rand = (n) => { const v = Math.sin(seed * 19.31 + n * 97.73) * 43758.5453; return v - Math.floor(v); };
 
       const count = mapCfg.lenBase + currentLevel * 6;
-      let x = -220, y = height * 0.68;
+      let x = -220, y = viewH * 0.68;
 
       for (let i = 0; i < count; i++) {
         trackPoints.push({ x, y });
-        const step = 148 + Math.floor(rand(i) * 46);
+        const step = 145 + Math.floor(rand(i) * 52);
         x += step;
 
         let surface = 'asphalt';
-        const block = Math.floor(i / 16);
+        const block = Math.floor(i / 15);
         if (i > 6 && i < count - 6) {
           if (block % 3 === 1 && (currentMap >= 1 || currentLevel >= 1)) surface = 'ice';
           if (block % 3 === 2 && (currentMap >= 1 || currentLevel >= 3)) surface = 'sand';
         }
         trackSurfaces.push(surface);
 
-        if (i < 4 || i >= count - 4) y = height * 0.68;
+        if (i < 4 || i >= count - 4) y = viewH * 0.68;
         else {
-          const wave = Math.sin(i * (0.31 + diff * 0.24) + seed * 0.04) * (mapCfg.baseAmp * (0.78 + diff * 0.85));
-          const kicker = (i % 8 === 0) ? -(mapCfg.rampBase * (0.7 + rand(i + 30) * 0.6)) : 0;
-          const drop = (i % 12 === 5) ? (44 + diff * 42) : 0;
-          y = Math.min(height * 0.86, Math.max(height * 0.20, height * 0.66 + wave + kicker + drop));
+          const pattern = Math.floor(i / 12) % 4;
+          const amp = mapCfg.baseAmp * (0.75 + diff * 0.85);
+          if (pattern === 0) y = viewH * 0.66 + Math.sin(i * 0.55) * amp;
+          else if (pattern === 1) y = viewH * 0.66 - (i % 12 < 5 ? mapCfg.rampBase * 0.75 : 0);
+          else if (pattern === 2) y = viewH * 0.68 + ((i % 4 === 0) ? -mapCfg.rampBase * 0.95 : 22);
+          else y = viewH * 0.62 + Math.cos(i * 0.8 + seed) * amp * 1.1;
+          y = Math.min(viewH * 0.86, Math.max(viewH * 0.20, y));
         }
 
         if (i > 5 && i < count - 5) {
-          if (rand(i + 120) > 0.48) collectibles.push({ x: x - step * 0.5, y: y - 78 - rand(i + 250) * 48, type: 'coin', taken: false });
-          if (i > 14 && i % 20 === 0) collectibles.push({ x: x - step * 0.5, y: y - 66, type: 'fuel', taken: false });
+          if (rand(i + 120) > 0.45) collectibles.push({ x: x - step * 0.5, y: y - 76 - rand(i + 250) * 45, type: 'coin', taken: false });
+          if (i > 12 && i % 16 === 0) collectibles.push({ x: x - step * 0.5, y: y - 66, type: 'fuel', taken: false });
         }
       }
       finishX = trackPoints[trackPoints.length - 4].x;
 
       for (let i = 0; i < trackPoints.length - 1; i++) {
-        const p1 = trackPoints[i], p2 = trackPoints[i + 1];
-        const surf = trackSurfaces[i];
+        const p1 = trackPoints[i], p2 = trackPoints[i + 1], surf = trackSurfaces[i];
         const friction = surf === 'ice' ? 0.14 : (surf === 'sand' ? 2.4 : 1.05);
         const len = Math.hypot(p2.x - p1.x, p2.y - p1.y) + 18;
         const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        Composite.add(engine.world, Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, {
-          isStatic: true, angle, friction, restitution: surf === 'ice' ? 0.16 : 0.05, label: 'ground'
-        }));
-
-        // Трамплины строго прижаты к координатам и наклону сегмента дороги
+        Composite.add(engine.world, Bodies.rectangle((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, len, 26, { isStatic: true, angle, friction, restitution: surf === 'ice' ? 0.16 : 0.05, label: 'ground' }));
         if (i > 5 && i < trackPoints.length - 6 && i % 8 === 0) {
           const mat = (i % 24 === 0) ? 'metal' : (surf === 'ice' ? 'ice' : 'wood');
           ramps.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, angle, mat, triggered: false });
@@ -647,14 +564,15 @@
     }
 
     function initWorld(enterPlaying) {
+      const viewH = window.innerHeight || 700;
       Composite.clear(engine.world, false);
       particles = []; buildTrack();
       flips = 0; airFlipChain = 0; score = 0; coinsCollected = 0;
       fuel = 100; wheelieTimer = 0; lastAngle = 0; accAngle = 0; riderLean = 0; shakePower = 0;
+      vipShield = isVip ? 1 : 0;
       updateFuelHud();
 
-      const r = getWheelRadius();
-      const x = startX, y = height * 0.54, bikeGroup = Body.nextGroup(true);
+      const r = getWheelRadius(), x = startX, y = viewH * 0.54, bikeGroup = Body.nextGroup(true);
       frameBody = Bodies.rectangle(x, y, 66, 12, { collisionFilter: { group: bikeGroup }, density: 0.0024, friction: 0.35, frictionAir: 0.008, label: 'chassis' });
       rearWheel = Bodies.circle(x - 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.85, restitution: 0.08, frictionAir: 0.007, label: 'wheel' });
       frontWheel = Bodies.circle(x + 34, y + 24, r, { collisionFilter: { group: bikeGroup }, density: 0.0036, friction: 1.65, restitution: 0.08, frictionAir: 0.007, label: 'wheel' });
@@ -668,22 +586,19 @@
         Constraint.create({ bodyA: frameBody, pointA: { x: 4, y: 4 }, bodyB: frontWheel, stiffness: 0.25, damping: 0.3, length: 36 }),
         Constraint.create({ bodyA: frameBody, pointA: { x: -4, y: -36 }, bodyB: headSensor, stiffness: 1, length: 0 })
       ]);
-      if (isVip) { Body.setVelocity(frameBody, { x: 6.2, y: -1.8 }); showTrick('⚡ VIP ТУРБО-СТАРТ!'); }
       document.getElementById('trackHud').innerText = `${MAPS[currentMap].name} • Ур. ${currentLevel + 1}/10`;
-      if (enterPlaying) { gameState = 'playing'; hideAllOverlays(); }
+      if (enterPlaying) { gameState = 'playing'; hideAllOverlays(); syncMusicState(); }
     }
     function startLevel() { initWorld(true); }
 
     function finishRun(isWin, title) {
       if (gameState !== 'playing') return;
-      gameState = 'ended';
+      gameState = 'ended'; syncMusicState();
       const mult = isVip ? 2 : 1;
       wallet += coinsCollected * mult;
       if (isWin) {
-        clearedSet.add(levelKey(currentMap, currentLevel));
-        safeSet('tryukach_cleared', JSON.stringify([...clearedSet]));
-        score += (350 + (currentLevel + 1) * 45) * mult;
-        wallet += 50 * mult;
+        clearedSet.add(levelKey(currentMap, currentLevel)); safeSet('tryukach_cleared', JSON.stringify([...clearedSet]));
+        score += (350 + (currentLevel + 1) * 45) * mult; wallet += 50 * mult;
         playTone(587, 0.2, 'triangle', 0.1, 960);
       } else playTone(170, 0.26, 'sawtooth', 0.1, 75);
       if (score > bestScore) { bestScore = score; safeSet('tryukach_best', String(bestScore)); }
@@ -700,8 +615,16 @@
         const a = pair.bodyA.label, b = pair.bodyB.label;
         const upsideDown = Math.abs(Math.cos(frameBody.angle)) < 0.35 && (frameBody.angle > 1.0 || frameBody.angle < -2.3);
         if (((a === 'head' && b === 'ground') || (b === 'head' && a === 'ground')) && upsideDown) {
+          if (vipShield > 0) {
+            vipShield -= 1;
+            Body.setVelocity(frameBody, { x: frameBody.velocity.x * 0.6, y: -6.5 });
+            Body.setAngle(frameBody, 0);
+            spawnParticles(frameBody.position.x, frameBody.position.y, '#38bdf8', 18, 3.8);
+            showTrick('🛡 VIP ЩИТ СПАС!');
+            return;
+          }
           shakePower = 9;
-          spawnParticles(headSensor.position.x, headSensor.position.y, '#ef4444', 16, 3.5);
+          spawnParticles(headSensor.position.x, headSensor.position.y, '#ef4444', 18, 3.8);
           finishRun(false, '💥 Переворот!');
         }
       }
@@ -710,45 +633,39 @@
     const input = { gas: false, brake: false, left: false, right: false };
     function bindPad(id, key) {
       const el = document.getElementById(id);
-      const on = (e) => { e.preventDefault(); unlockAudio(); input[key] = true; el.classList.add('active'); };
+      const on = (e) => { e.preventDefault(); input[key] = true; el.classList.add('active'); syncMusicState(); };
       const off = (e) => { e.preventDefault(); input[key] = false; el.classList.remove('active'); };
-      el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off);
-      el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
+      el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
     }
     bindPad('gasBtn', 'gas'); bindPad('brakeBtn', 'brake'); bindPad('tiltLeft', 'left'); bindPad('tiltRight', 'right');
 
+    // Управление с клавиатуры (ПК / эмулятор)
     window.addEventListener('keydown', (e) => {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = true;
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = true;
-      if (e.code === 'KeyQ' || e.code === 'ArrowUp') input.left = true;
-      if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = true;
+      if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.brake = true;
+      if (e.code === 'KeyQ'       || e.code === 'ArrowUp') input.left = true;
+      if (e.code === 'KeyE'       || e.code === 'ArrowDown') input.right = true;
       if (e.code === 'KeyR' && gameState === 'playing') startLevel();
+      if (gameState === 'playing') syncMusicState();
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowRight' || e.code === 'KeyD') input.gas = false;
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.brake = false;
-      if (e.code === 'KeyQ' || e.code === 'ArrowUp') input.left = false;
-      if (e.code === 'KeyE' || e.code === 'ArrowDown') input.right = false;
+      if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.brake = false;
+      if (e.code === 'KeyQ'       || e.code === 'ArrowUp') input.left = false;
+      if (e.code === 'KeyE'       || e.code === 'ArrowDown') input.right = false;
     });
 
-    // Закрытие любой вкладки по крестику ×
     document.querySelectorAll('.close-x').forEach(btn => {
-      btn.onclick = () => {
-        const target = btn.dataset.close;
-        if (target === 'menu') { hideAllOverlays(); gameState = 'playing'; }
-        else if (target === 'end') { showOverlay('menuOverlay'); }
-        else { showOverlay('menuOverlay'); }
-      };
+      btn.onclick = () => { if (btn.dataset.close === 'menu') { hideAllOverlays(); gameState = 'playing'; syncMusicState(); } else showOverlay('menuOverlay'); };
     });
 
     function enterFromSplash() {
-      unlockAudio();
       const splash = document.getElementById('splashScreen');
       if (splash) { splash.classList.add('fade-out'); setTimeout(() => splash.remove(), 420); }
-      gameState = 'menu'; renderLevelsGrid(); showOverlay('menuOverlay');
+      renderLevelsGrid(); showOverlay('menuOverlay');
     }
     document.getElementById('splashEnterBtn').onclick = enterFromSplash;
-    setTimeout(() => { if (document.getElementById('splashScreen')) enterFromSplash(); }, 1600);
+    setTimeout(() => { if (document.getElementById('splashScreen')) enterFromSplash(); }, 1500);
 
     function syncAudioUI() {
       const m = document.getElementById('musicToggleBtn'), s = document.getElementById('sfxToggleBtn');
@@ -758,21 +675,19 @@
     document.getElementById('settingsOpenBtn').onclick = () => { syncAudioUI(); showOverlay('settingsOverlay'); };
     document.getElementById('settingsMenuBtn').onclick = () => { syncAudioUI(); showOverlay('settingsOverlay'); };
     document.getElementById('settingsCloseBtn').onclick = () => showOverlay('menuOverlay');
-    document.getElementById('musicToggleBtn').onclick = () => { musicEnabled = !musicEnabled; if (musicEnabled) unlockAudio(); syncAudioUI(); };
+    document.getElementById('musicToggleBtn').onclick = () => { musicEnabled = !musicEnabled; syncAudioUI(); syncMusicState(); };
     document.getElementById('sfxToggleBtn').onclick = () => { sfxEnabled = !sfxEnabled; syncAudioUI(); };
 
     let recorder = null, chunks = [], isRecording = false;
     const recBtn = document.getElementById('recBtn');
     recBtn.onclick = () => {
-      unlockAudio();
       if (!isRecording) {
         const stream = canvas.captureStream(30);
         const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
         recorder = new MediaRecorder(stream, { mimeType: mime }); chunks = [];
         recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
         recorder.onstop = () => {
-          const blob = new Blob(chunks, { type: 'video/webm' });
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tryukach-m${currentMap + 1}-l${currentLevel + 1}.webm`; a.click();
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })); a.download = `tryukach-m${currentMap + 1}-l${currentLevel + 1}.webm`; a.click();
           showTrick('КЛИП СОХРАНЁН!');
         };
         recorder.start(); isRecording = true; recBtn.classList.add('rec'); recBtn.innerText = '■ Стоп';
@@ -780,40 +695,24 @@
     };
 
     document.querySelectorAll('.map-tab').forEach(tab => {
-      tab.onclick = () => {
-        unlockAudio();
-        const m = parseInt(tab.dataset.map, 10);
-        if (m === 2 && !isVip) { showOverlay('vipOverlay'); return; }
-        currentMap = m; currentLevel = 0; renderLevelsGrid();
-      };
+      tab.onclick = () => { const m = parseInt(tab.dataset.map, 10); if (m === 2 && !isVip) { showOverlay('vipOverlay'); return; } currentMap = m; currentLevel = 0; renderLevelsGrid(); };
     });
-    document.getElementById('playBtn').onclick = () => { unlockAudio(); startLevel(); };
-    document.getElementById('nextLevelBtn').onclick = () => {
-      unlockAudio();
-      if (currentLevel < 9) currentLevel += 1;
-      else if (currentMap < 2) {
-        if (currentMap === 1 && !isVip) { showOverlay('vipOverlay'); return; }
-        currentMap += 1; currentLevel = 0;
-      } else { currentMap = 0; currentLevel = 0; }
-      startLevel();
-    };
-    document.getElementById('menuBtn').onclick = () => { gameState = 'menu'; renderLevelsGrid(); showOverlay('menuOverlay'); };
-    document.getElementById('restartBtn').onclick = () => { unlockAudio(); startLevel(); };
-    document.getElementById('endRestartBtn').onclick = () => { unlockAudio(); startLevel(); };
-    document.getElementById('endMenuBtn').onclick = () => { gameState = 'menu'; renderLevelsGrid(); showOverlay('menuOverlay'); };
+    document.getElementById('playBtn').onclick = startLevel;
+    document.getElementById('nextLevelBtn').onclick = () => { if (currentLevel < 9) currentLevel += 1; else if (currentMap < 2 && isVip) { currentMap += 1; currentLevel = 0; } else { currentMap = 0; currentLevel = 0; } startLevel(); };
+    document.getElementById('menuBtn').onclick = () => { renderLevelsGrid(); showOverlay('menuOverlay'); };
+    document.getElementById('restartBtn').onclick = startLevel;
+    document.getElementById('endRestartBtn').onclick = startLevel;
+    document.getElementById('endMenuBtn').onclick = () => { renderLevelsGrid(); showOverlay('menuOverlay'); };
     document.getElementById('shopOpenBtn').onclick = () => { renderShop(); showOverlay('shopOverlay'); };
     document.getElementById('shopCloseBtn').onclick = () => { renderLevelsGrid(); showOverlay('menuOverlay'); };
     document.getElementById('vipOpenBtn').onclick = () => showOverlay('vipOverlay');
     document.getElementById('vipMenuBtn').onclick = () => showOverlay('vipOverlay');
     document.getElementById('vipCloseBtn').onclick = () => showOverlay('menuOverlay');
-    document.getElementById('activateVipBtn').onclick = () => {
+    document.getElementById('buyStarsVipBtn').onclick = () => {
       isVip = true; playTone(660, 0.16, 'triangle', 0.1, 990);
-      renderLevelsGrid(); showOverlay('menuOverlay'); showTrick('★ VIP x2 АКТИВЕН!');
+      renderLevelsGrid(); showOverlay('menuOverlay'); showTrick('⭐ VIP АКТИВЕН!');
     };
-    document.getElementById('slowBtn').onclick = (e) => {
-      if (!isVip) { showOverlay('vipOverlay'); return; }
-      slowMo = !slowMo; e.target.classList.toggle('active', slowMo);
-    };
+    document.getElementById('slowBtn').onclick = (e) => { if (!isVip) { showOverlay('vipOverlay'); return; } slowMo = !slowMo; e.target.classList.toggle('active', slowMo); };
 
     Events.on(engine, 'beforeUpdate', () => {
       if (gameState !== 'playing') return;
@@ -822,72 +721,62 @@
       const surf = trackSurfaces[idx] || 'asphalt';
       const surfSpeed = surf === 'ice' ? 0.64 : (surf === 'sand' ? 0.36 : 0.52);
 
-      const fuelDrain = isVip ? 0.095 : 0.135;
       if (input.gas && fuel > 0) {
-        fuel = Math.max(0, fuel - fuelDrain);
+        fuel = Math.max(0, fuel - (isVip ? 0.095 : 0.135));
         Body.setAngularVelocity(rearWheel, Math.min(surfSpeed, rearWheel.angularVelocity + 0.044));
         Body.setAngularVelocity(frontWheel, Math.min(surfSpeed * 0.9, frontWheel.angularVelocity + 0.018));
-        if (Math.random() < 0.3) spawnParticles(rearWheel.position.x, rearWheel.position.y + getWheelRadius(), equipped.color, 1, 1.5);
+        if (Math.random() < 0.32) spawnParticles(rearWheel.position.x, rearWheel.position.y + getWheelRadius(), equipped.color, 1, 1.5);
       }
       if (input.brake) {
         Body.setAngularVelocity(rearWheel, Math.max(-0.35, rearWheel.angularVelocity - 0.035));
         Body.setAngularVelocity(frontWheel, Math.max(-0.35, frontWheel.angularVelocity - 0.025));
       }
-
-      // Лёгкие и быстрые трюки в воздухе
-      const targetLean = input.left ? -0.34 : (input.right ? 0.34 : 0);
-      riderLean += (targetLean - riderLean) * 0.18;
+      riderLean += ((input.left ? -0.34 : (input.right ? 0.34 : 0)) - riderLean) * 0.18;
       const spinPower = isVip ? 0.034 : 0.028;
-      if (input.left)  Body.setAngularVelocity(frameBody, Math.max(-0.32, frameBody.angularVelocity - spinPower));
+      if (input.left) Body.setAngularVelocity(frameBody, Math.max(-0.32, frameBody.angularVelocity - spinPower));
       if (input.right) Body.setAngularVelocity(frameBody, Math.min(0.32, frameBody.angularVelocity + spinPower));
 
-      // Толчок от трамплина, строго прижатого к дороге
       for (const r of ramps) {
         if (!r.triggered && Math.hypot(frameBody.position.x - r.mx, frameBody.position.y - r.my) < 64) {
           r.triggered = true;
           const power = r.mat === 'metal' ? 9.5 : (r.mat === 'ice' ? 7.8 : 6.6);
-          Body.setVelocity(frameBody, {
-            x: frameBody.velocity.x + Math.cos(r.angle) * power + 2.0,
-            y: frameBody.velocity.y - Math.abs(Math.sin(r.angle)) * power - 5.2
-          });
-          playTone(r.mat === 'metal' ? 540 : 390, 0.16, 'triangle', 0.08, 880);
+          Body.setVelocity(frameBody, { x: frameBody.velocity.x + Math.cos(r.angle) * power + 2.0, y: frameBody.velocity.y - Math.abs(Math.sin(r.angle)) * power - 5.2 });
           score += 110 * mult;
+          spawnParticles(r.mx, r.my - 8, '#22c55e', 10, 3);
           showTrick(r.mat === 'metal' ? '⚙ МЕТАЛЛ-ВЫЛЕТ!' : (r.mat === 'ice' ? '❄ ЛЁД-БУСТ!' : '🪵 ТРАМПЛИН!'));
         }
       }
 
-      // Забор энергии — сразу поднимает шкалу fuel
+      const magnetRadius = isVip ? 115 : 58;
       for (const c of collectibles) {
         if (c.taken) continue;
-        if (Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y) < 58) {
+        const dist = Math.hypot(frameBody.position.x - c.x, frameBody.position.y - c.y);
+        if (c.type === 'coin' && isVip && dist < magnetRadius) { c.x += (frameBody.position.x - c.x) * 0.18; c.y += (frameBody.position.y - c.y) * 0.18; }
+        if (dist < 58) {
           c.taken = true;
           if (c.type === 'coin') {
             coinsCollected += 1; score += 40 * mult;
+            spawnParticles(c.x, c.y, '#fbbf24', 6, 2.2);
             playTone(920, 0.08, 'triangle', 0.08, 1280);
           } else {
-            fuel = Math.min(100, fuel + 35);
-            updateFuelHud();
-            playTone(460, 0.16, 'sine', 0.09, 780);
-            showTrick('⚡ +35% ЭНЕРГИИ');
+            fuel = 100; updateFuelHud();
+            spawnParticles(c.x, c.y, '#22c55e', 12, 2.8);
+            playTone(460, 0.18, 'sine', 0.09, 860);
+            showTrick('⚡ ЭНЕРГИЯ 100%!');
           }
         }
       }
-
       if (fuel <= 0 && Math.abs(frameBody.velocity.x) < 0.25) finishRun(false, '⛽ Закончилась энергия!');
 
       let delta = frameBody.angle - lastAngle;
-      if (delta > Math.PI) delta -= Math.PI * 2;
-      if (delta < -Math.PI) delta += Math.PI * 2;
+      if (delta > Math.PI) delta -= Math.PI * 2; if (delta < -Math.PI) delta += Math.PI * 2;
       accAngle += delta; lastAngle = frameBody.angle;
-
       if (Math.abs(accAngle) >= Math.PI * 1.65) {
-        const isBack = accAngle < 0;
         airFlipChain += 1; flips += 1;
-        const pts = (200 + airFlipChain * 100) * mult;
-        score += pts; accAngle = 0;
+        const pts = (200 + airFlipChain * 100) * mult; score += pts; accAngle = 0;
         playTone(620 + airFlipChain * 110, 0.18, 'triangle', 0.09, 980);
-        showTrick(`🔥 ${airFlipChain >= 3 ? 'TRIPLE ' : (airFlipChain === 2 ? 'DOUBLE ' : '')}${isBack ? 'BACKFLIP' : 'FRONTFLIP'} +${pts}!`);
         spawnParticles(frameBody.position.x, frameBody.position.y, '#fbbf24', 14, 3.2);
+        showTrick(`🔥 ${airFlipChain >= 3 ? 'TRIPLE ' : (airFlipChain === 2 ? 'DOUBLE ' : '')}FLIP +${pts}!`);
       }
 
       const nearGround = trackPoints.some(p => Math.abs(p.x - rearWheel.position.x) < 95 && Math.abs(p.y - (rearWheel.position.y + getWheelRadius())) < 24);
@@ -895,16 +784,15 @@
 
       if (frameBody.angle < -0.28 && frameBody.angle > -1.1 && Math.abs(frameBody.velocity.x) > 1.5) {
         wheelieTimer += 1;
-        if (wheelieTimer === 38) { score += 85 * mult; wheelieTimer = 0; showTrick(`WHEELIE +${85 * mult}!`); }
+        if (wheelieTimer === 38) { score += 85 * mult; wheelieTimer = 0; playTone(740, 0.1, 'sine', 0.07); showTrick(`WHEELIE +${85 * mult}!`); }
       } else wheelieTimer = 0;
 
       if (frameBody.position.x >= finishX) finishRun(true, `🏁 Уровень ${currentLevel + 1} пройден!`);
 
-      const speedKmh = Math.floor(Math.hypot(frameBody.velocity.x, frameBody.velocity.y) * 10);
       const prog = Math.max(0, Math.min(100, ((frameBody.position.x - startX) / (finishX - startX)) * 100));
       document.getElementById('scoreHud').innerText = `Очки: ${score}${isVip ? ' (x2)' : ''}`;
       document.getElementById('coinsHud').innerText = `🪙 ${wallet + coinsCollected * mult} | Рекорд: ${bestScore}`;
-      document.getElementById('speedHud').innerText = `${speedKmh} км/ч`;
+      document.getElementById('speedHud').innerText = `${Math.floor(Math.hypot(frameBody.velocity.x, frameBody.velocity.y) * 10)} км/ч`;
       document.getElementById('flipsHud').innerText = `Флипы: ${flips}`;
       document.getElementById('progressBar').style.width = `${prog}%`;
       updateFuelHud();
@@ -912,80 +800,73 @@
 
     function drawBike() {
       if (!frameBody || !rearWheel || !frontWheel) return;
-      const r = getWheelRadius();
-      const rx = rearWheel.position.x, ry = rearWheel.position.y, fx = frontWheel.position.x, fy = frontWheel.position.y;
+      const r = getWheelRadius(), rx = rearWheel.position.x, ry = rearWheel.position.y, fx = frontWheel.position.x, fy = frontWheel.position.y;
       const cx = frameBody.position.x, cy = frameBody.position.y, ang = frameBody.angle, col = equipped.color;
 
+      ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 14;
       for (const w of [rearWheel, frontWheel]) {
         ctx.save(); ctx.translate(w.position.x, w.position.y); ctx.rotate(w.angle);
         ctx.strokeStyle = '#0f172a'; ctx.lineWidth = r > 20 ? 6 : 4.5; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, 0, r - 3, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = 'rgba(226,232,240,0.6)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, r - 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(226,232,240,0.55)'; ctx.lineWidth = 1;
         for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 3), Math.sin(a) * (r - 3)); ctx.stroke(); }
         ctx.restore();
       }
-      ctx.save();
-      ctx.strokeStyle = col;
-      ctx.lineWidth = equipped.frame === 'aero' ? 6.5 : (equipped.frame === 'cyber' ? 5.5 : 4.5);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const pSeat = { x: cx - Math.cos(ang) * 14 + Math.sin(ang) * 16, y: cy - Math.sin(ang) * 14 - Math.cos(ang) * 16 };
       const pBB   = { x: cx - Math.cos(ang) * 4  + Math.sin(ang) * 9,  y: cy - Math.sin(ang) * 4  - Math.cos(ang) * 9 };
       const pHead = { x: cx + Math.cos(ang) * 22 - Math.sin(ang) * 11, y: cy + Math.sin(ang) * 22 + Math.cos(ang) * 11 };
-      ctx.beginPath();
-      ctx.moveTo(rx, ry); ctx.lineTo(pSeat.x, pSeat.y); ctx.lineTo(pHead.x, pHead.y); ctx.lineTo(pBB.x, pBB.y); ctx.lineTo(rx, ry);
-      ctx.moveTo(pBB.x, pBB.y); ctx.lineTo(pSeat.x, pSeat.y); ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(fx, fy);
-      ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = equipped.frame === 'aero' ? 6.5 : 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(pSeat.x, pSeat.y); ctx.lineTo(pHead.x, pHead.y); ctx.lineTo(pBB.x, pBB.y); ctx.lineTo(rx, ry);
+      ctx.moveTo(pBB.x, pBB.y); ctx.lineTo(pSeat.x, pSeat.y); ctx.moveTo(pHead.x, pHead.y); ctx.lineTo(fx, fy); ctx.stroke();
 
       ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(pSeat.x - 9, pSeat.y - 2); ctx.lineTo(pSeat.x + 7, pSeat.y - 2); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(pHead.x - 4, pHead.y - 9); ctx.lineTo(pHead.x + 7, pHead.y - 4); ctx.stroke();
 
-      ctx.save();
-      ctx.translate(pSeat.x, pSeat.y - 2);
-      ctx.rotate(ang + riderLean);
+      ctx.save(); ctx.translate(pSeat.x, pSeat.y - 2); ctx.rotate(ang + riderLean);
       const outfitColor = equipped.outfit === 'jersey' ? '#38bdf8' : (equipped.outfit === 'jacket' ? '#f59e0b' : '#e2e8f0');
       ctx.strokeStyle = outfitColor; ctx.lineWidth = equipped.outfit === 'jacket' ? 7.5 : 5.5;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(8, -17); ctx.stroke();
       ctx.strokeStyle = col; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(8, -14); ctx.lineTo(25, -4); ctx.stroke();
-      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(10, -23, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(10, -23, 9.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(12, -26, 7, 5, 2); ctx.fill();
-      ctx.restore();
-      ctx.restore();
+      ctx.restore(); ctx.restore();
     }
 
     initWorld(false); renderLevelsGrid(); renderShop(); syncAudioUI();
 
     function loop(now = 0) {
-      // Слоу-мо 0.5x
-      const timeScale = slowMo ? 0.5 : 1;
-      if (gameState === 'playing') Engine.update(engine, (1000 / 60) * timeScale);
+      if (gameState === 'playing' && appVisible) Engine.update(engine, (1000 / 60) * (slowMo ? 0.5 : 1));
 
-      width = canvas.width = window.innerWidth || 390; height = canvas.height = window.innerHeight || 700;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = window.innerWidth || 390, cssH = window.innerHeight || 700;
+      if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+        canvas.width = Math.floor(cssW * dpr); canvas.height = Math.floor(cssH * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       const mapCfg = MAPS[currentMap];
-      const bg = ctx.createLinearGradient(0, 0, 0, height);
+      const bg = ctx.createLinearGradient(0, 0, 0, cssH);
       bg.addColorStop(0, mapCfg.skyTop); bg.addColorStop(1, mapCfg.skyBot);
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, cssW, cssH);
 
       const shakeX = shakePower > 0.2 ? (Math.random() - 0.5) * shakePower : 0;
       const shakeY = shakePower > 0.2 ? (Math.random() - 0.5) * shakePower : 0;
       shakePower *= 0.88;
 
-      const idleDrift = gameState !== 'playing' ? Math.sin(now * 0.001) * 180 : 0;
-      const bx = (frameBody ? frameBody.position.x : startX) + idleDrift;
-      const by = frameBody ? frameBody.position.y : height * 0.54;
-      const camX = bx - width * 0.3 + shakeX, camY = by - height * 0.56 + shakeY;
+      const bx = (frameBody ? frameBody.position.x : startX) + (gameState !== 'playing' ? Math.sin(now * 0.001) * 180 : 0);
+      const by = frameBody ? frameBody.position.y : cssH * 0.54;
+      const camX = bx - cssW * 0.3 + shakeX, camY = by - cssH * 0.56 + shakeY;
 
-      // Атмосферный фон (вайб карты)
-      ctx.fillStyle = mapCfg.vibe === 'sunset' ? 'rgba(251,146,60,0.18)' : (mapCfg.vibe === 'cyber' ? 'rgba(244,114,182,0.14)' : 'rgba(56,189,248,0.1)');
+      // Параллакс-фон (Неон Сити / Закатный Парк / Кибер-Ад)
+      ctx.fillStyle = mapCfg.vibe === 'sunset' ? 'rgba(251,146,60,0.18)' : (mapCfg.vibe === 'cyber' ? 'rgba(244,114,182,0.15)' : 'rgba(56,189,248,0.11)');
       for (let i = -2; i < 16; i++) {
         const px = ((i * 120) - (camX * 0.14) % 1920 + 1920) % 1920 - 180;
         const bh = 90 + ((i * 53) % 160);
         if (mapCfg.vibe === 'sunset') {
-          ctx.beginPath(); ctx.moveTo(px - 60, height); ctx.lineTo(px + 20, height - bh); ctx.lineTo(px + 100, height); ctx.closePath(); ctx.fill();
-        } else {
-          ctx.fillRect(px, height - bh - 20, 68, bh + 20);
-        }
+          ctx.beginPath(); ctx.moveTo(px - 60, cssH); ctx.lineTo(px + 20, cssH - bh); ctx.lineTo(px + 100, cssH); ctx.closePath(); ctx.fill();
+        } else ctx.fillRect(px, cssH - bh - 20, 68, bh + 20);
       }
 
       ctx.save(); ctx.translate(-camX, -camY);
@@ -994,7 +875,7 @@
         for (const p of trackPoints) ctx.lineTo(p.x, p.y);
         ctx.lineTo(trackPoints[trackPoints.length - 1].x, trackPoints[trackPoints.length - 1].y + 1000);
         ctx.lineTo(trackPoints[0].x, trackPoints[0].y + 1000); ctx.closePath();
-        ctx.fillStyle = '#0b1220'; ctx.fill();
+        ctx.fillStyle = '#091020'; ctx.fill();
 
         for (let i = 0; i < trackPoints.length - 1; i++) {
           const p1 = trackPoints[i], p2 = trackPoints[i + 1], surf = trackSurfaces[i];
@@ -1003,23 +884,20 @@
           ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
         }
       }
-
-      // Трамплины строго вдоль поверхности дороги
       for (const r of ramps) {
         ctx.strokeStyle = r.triggered ? '#475569' : (r.mat === 'metal' ? '#cbd5e1' : (r.mat === 'ice' ? '#38bdf8' : '#b45309'));
         ctx.lineWidth = 12; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(r.x1, r.y1); ctx.lineTo(r.x2, r.y2); ctx.stroke();
-        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 4;
+        ctx.strokeStyle = r.triggered ? '#334155' : '#22c55e'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(r.x1, r.y1 - 8); ctx.lineTo(r.x2, r.y2 - 8); ctx.stroke();
       }
-
       for (const c of collectibles) {
         if (c.taken) continue;
         if (c.type === 'coin') { ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, Math.PI * 2); ctx.fill(); }
         else { ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.roundRect(c.x - 10, c.y - 11, 20, 22, 4); ctx.fill(); ctx.fillStyle = '#052e16'; ctx.font = 'bold 10px system-ui'; ctx.fillText('⚡', c.x - 6, c.y + 4); }
       }
-      ctx.fillStyle = '#22c55e'; ctx.fillRect(finishX, height * 0.08, 6, height);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`ФИНИШ ${currentLevel + 1}`, finishX + 10, height * 0.44);
+      ctx.fillStyle = '#22c55e'; ctx.fillRect(finishX, cssH * 0.08, 6, cssH);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui'; ctx.fillText(`ФИНИШ ${currentLevel + 1}`, finishX + 10, cssH * 0.44);
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i]; pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.03;
@@ -1030,7 +908,7 @@
       drawBike();
       ctx.restore();
 
-      if (!isVip) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = 'bold 12px system-ui'; ctx.fillText('ТрюКАЧ • @bot', 12, height - 108); }
+      if (!isVip) { ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = 'bold 12px system-ui'; ctx.fillText('ТрюКАЧ • @bot', 12, cssH - 108); }
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
